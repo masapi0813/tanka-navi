@@ -1,0 +1,87 @@
+// 生成したサイトを Playwright で巡回し、公開前に問題がないか確認する。
+// 使い方: node scripts/check_site.mjs [--screenshots 出力先]
+import { createServer } from "node:http";
+import { readFile, stat, mkdir } from "node:fs/promises";
+import { extname, join, resolve } from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+
+const ROOT = resolve(new URL("..", import.meta.url).pathname, "site");
+const shotDir = process.argv.includes("--screenshots")
+  ? process.argv[process.argv.indexOf("--screenshots") + 1]
+  : null;
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".xml": "application/xml", ".txt": "text/plain" };
+
+const server = createServer(async (req, res) => {
+  let p = join(ROOT, decodeURIComponent(new URL(req.url, "http://x").pathname));
+  try {
+    if ((await stat(p)).isDirectory()) p = join(p, "index.html");
+    res.writeHead(200, { "content-type": TYPES[extname(p)] || "application/octet-stream" });
+    res.end(await readFile(p));
+  } catch {
+    res.writeHead(404); res.end("not found");
+  }
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const origin = `http://127.0.0.1:${server.address().port}`;
+
+const browser = await chromium.launch();
+const problems = [];
+const seen = new Set();
+const queue = ["/"];
+if (shotDir) await mkdir(shotDir, { recursive: true });
+
+for (const vp of [{ name: "pc", width: 1280, height: 900 }, { name: "mobile", width: 375, height: 800 }]) {
+  const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+  page.on("console", (m) => m.type() === "error" && !m.text().includes("Failed to load resource") && problems.push(`[${vp.name}] console: ${m.text()}`));
+  // 外部画像は CI から読めないことがあるので、表示チェックでは止める
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  const visit = vp.name === "pc" ? queue : [...seen];
+  for (let i = 0; i < visit.length; i++) {
+    const path = visit[i];
+    if (vp.name === "pc") { if (seen.has(path)) continue; seen.add(path); }
+    const resp = await page.goto(origin + path);
+    if (!resp || resp.status() !== 200) { problems.push(`${path}: HTTP ${resp?.status()}`); continue; }
+
+    const info = await page.evaluate(() => ({
+      title: document.title,
+      pr: !!document.querySelector(".pr-note") && document.querySelector(".pr-note").textContent.includes("PR"),
+      credit: !!document.querySelector(".credit a"),
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      internal: [...document.querySelectorAll("a[href]")]
+        .map((a) => a.getAttribute("href")).filter((h) => !/^(https?:|mailto:|#)/.test(h)),
+      external: [...document.querySelectorAll("a[href^='http']")]
+        .filter((a) => !a.closest(".credit"))
+        .map((a) => ({ href: a.href, rel: a.rel })),
+    }));
+    if (!info.title) problems.push(`${path}: title がありません`);
+    if (!info.pr) problems.push(`${path}: PR表記がありません`);
+    if (!info.credit) problems.push(`${path}: 楽天のクレジット表記がありません`);
+    if (info.overflow) problems.push(`[${vp.name}] ${path}: 横にはみ出しています`);
+    for (const x of info.external) {
+      if (!x.rel.includes("sponsored")) problems.push(`${path}: 広告リンクに rel=sponsored がありません: ${x.href}`);
+    }
+    if (vp.name === "pc") {
+      for (const h of info.internal) {
+        const next = new URL(h, origin + path).pathname;
+        if (!seen.has(next) && !queue.includes(next)) queue.push(next);
+      }
+    }
+    if (shotDir) {
+      const file = `${vp.name}${path.replace(/\//g, "_") || "_"}.png`;
+      await page.screenshot({ path: join(shotDir, file), fullPage: true });
+    }
+  }
+  await page.close();
+}
+
+await browser.close();
+server.close();
+console.log(`checked ${seen.size} pages`);
+if (problems.length) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
+console.log("OK: 問題は見つかりませんでした");

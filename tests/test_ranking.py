@@ -1,0 +1,29 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from fetch import build_ranking  # noqa: E402
+
+CAT = {"unit": "weight", "ng_words": ["選べる"], "min_total": 2000, "max_total": 60000}
+
+
+def item(code, name, price, postage=0, reviews=0):
+    return {"itemCode": code, "itemName": name, "itemPrice": price, "postageFlag": postage,
+            "itemUrl": f"https://example.invalid/{code}", "reviewCount": reviews,
+            "reviewAverage": 4.5, "pointRate": 1, "shopName": "s", "mediumImageUrls": []}
+
+
+def test_ranking_filters_and_sorts():
+    raw = [
+        item("a", "米 5kg", 4000),             # 800円/kg
+        item("b", "米 10kg (5kg×2袋)", 7000),  # 700円/kg
+        item("b", "米 10kg (5kg×2袋)", 7000),  # 重複
+        item("c", "米 5kg", 3000, postage=1),  # 送料別 → 除外
+        item("d", "選べる 米 5kg 10kg", 3000),  # NGワード
+        item("e", "米 おいしい", 1000),         # 容量不明
+        item("f", "米 1kg", 500),               # 範囲外
+    ]
+    ranked, stats = build_ranking(CAT, raw)
+    assert [r["code"] for r in ranked] == ["b", "a"]
+    assert ranked[0]["unit_price"] == 700.0
+    assert stats == {"fetched": 7, "ng": 1, "unparsed": 1, "postage": 1, "out_of_range": 1}

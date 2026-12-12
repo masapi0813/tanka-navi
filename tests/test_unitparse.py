@@ -1,0 +1,42 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from unitparse import parse_total  # noqa: E402
+
+
+@pytest.mark.parametrize(
+    "name,kind,expected",
+    [
+        ("【送料無料】令和7年産 コシヒカリ 5kg 新潟県産", "weight", 5000),
+        ("米 10kg（5kg×2袋）送料無料 ブレンド米", "weight", 10000),
+        ("無洗米 5kg×2袋 計10kg", "weight", 10000),
+        ("お米 5kg x 4袋 20kg", "weight", 20000),
+        ("ミネラルウォーター 2L×9本 送料無料", "volume", 18000),
+        ("天然水 500ml×24本×2ケース", "volume", 24000),
+        ("天然水 ５００ｍｌ ２４本入り", "volume", 12000),
+        ("炭酸水 1L 15本 ラベルレス", "volume", 15000),
+        ("強炭酸水 500ml*48本", "volume", 24000),
+        ("スパゲッティ 1.6mm 5kg 業務用", "weight", 5000),
+        ("コーヒー豆 1kg (500g×2袋)", "weight", 1000),
+        ("ホエイプロテイン 1,000g ココア味", "weight", 1000),
+        ("プロテイン 3kg", "weight", 3000),
+    ],
+)
+def test_parse_ok(name, kind, expected):
+    assert parse_total(name, kind) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "name,kind",
+    [
+        ("お米 美味しい 送料無料", "weight"),  # 容量なし
+        ("天然水 500ml 2L 選べる", "volume"),  # どちらか不明
+        ("天然水 500ml 24本 2ケース", "volume"),  # 離れた本数が複数で曖昧
+        ("お米 5kg", "volume"),  # 種類違い
+    ],
+)
+def test_parse_reject(name, kind):
+    assert parse_total(name, kind) is None

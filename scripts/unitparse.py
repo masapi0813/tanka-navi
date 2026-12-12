@@ -1,0 +1,103 @@
+"""商品名から総容量（g または ml）を読み取る。
+
+読み取りに自信がない商品は None を返し、ランキングから外す。
+誤った単価を載せるより、載せないほうが安全という方針。
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+_UNIT_FACTORS = {
+    "kg": ("weight", 1000.0),
+    "キロ": ("weight", 1000.0),
+    "g": ("weight", 1.0),
+    "グラム": ("weight", 1.0),
+    "l": ("volume", 1000.0),
+    "リットル": ("volume", 1000.0),
+    "ℓ": ("volume", 1000.0),
+    "ml": ("volume", 1.0),
+    "cc": ("volume", 1.0),
+}
+
+_COUNTERS = r"(?:本|袋|個|缶|箱|パック|ケース|セット|入り?|p|pc|pcs|コ)"
+_NUM = r"(\d+(?:\.\d+)?)"
+_UNIT = r"(kg|キロ|ml|cc|l|ℓ|g|グラム|リットル)"
+# 容量の直後に続く「×24本」「x2袋」を任意回数
+_MULT = rf"(?:\s*[×x\*]\s*(\d+)\s*{_COUNTERS}?)"
+_SIZE_RE = re.compile(rf"{_NUM}\s*{_UNIT}(?![a-wyz])((?:{_MULT})*)")
+_MULT_RE = re.compile(rf"[×x\*]\s*(\d+)")
+_TOTAL_RE = re.compile(rf"(?:計|合計|総量|総重量|総容量)\s*[:：]?\s*{_NUM}\s*{_UNIT}(?![a-wyz])")
+# 容量と離れた位置にある「24本入」「2袋セット」
+_COUNT_RE = re.compile(r"(\d+)\s*(?:本|袋|缶|個|パック|ケース|箱)\s*(?:入り?|セット|組)?")
+
+
+def normalize(text: str) -> str:
+    t = unicodedata.normalize("NFKC", text).lower()
+    t = t.replace("✕", "×").replace("✖", "×").replace("ｘ", "x")
+    t = t.replace(",", "")
+    return t
+
+
+def _to_base(num: str, unit: str) -> tuple[str, float]:
+    kind, factor = _UNIT_FACTORS[unit]
+    return kind, float(num) * factor
+
+
+def parse_total(name: str, kind: str) -> float | None:
+    """商品名から総量を返す（weight→g, volume→ml）。読み取れなければ None。"""
+    t = normalize(name)
+
+    # 1) 「計10kg」のように合計が明記されていれば最優先
+    totals = set()
+    for m in _TOTAL_RE.finditer(t):
+        k, v = _to_base(m.group(1), m.group(2))
+        if k == kind:
+            totals.add(round(v, 3))
+    if len(totals) == 1:
+        return totals.pop()
+    if len(totals) > 1:
+        return None
+
+    # 2) 容量トークン（直後の掛け算込み）を集める
+    candidates = []  # (total, has_multiplier, raw_size)
+    for m in _SIZE_RE.finditer(t):
+        k, v = _to_base(m.group(1), m.group(2))
+        if k != kind or v <= 0:
+            continue
+        mult = 1
+        tail = m.group(3) or ""
+        for mm in _MULT_RE.finditer(tail):
+            mult *= int(mm.group(1))
+        candidates.append((round(v * mult, 3), mult > 1, round(v, 3)))
+
+    if not candidates:
+        return None
+
+    explicit = {c[0] for c in candidates if c[1]}
+    if len(explicit) == 1:
+        total = explicit.pop()
+        # 掛け算付きの値より大きい単独表記があれば矛盾の可能性 → 不採用
+        others = {c[0] for c in candidates if not c[1]}
+        if any(o > total for o in others):
+            return None
+        return total
+    if len(explicit) > 1:
+        return None
+
+    sizes = {c[0] for c in candidates}
+    if len(sizes) == 1:
+        size = sizes.pop()
+        # 3) 離れた位置の「24本入」などを1つだけ見つけたら掛ける
+        counts = {int(m.group(1)) for m in _COUNT_RE.finditer(t)}
+        counts.discard(0)
+        if len(counts) == 1:
+            n = counts.pop()
+            if 1 < n <= 200:
+                return round(size * n, 3)
+        if len(counts) > 1:
+            return None
+        return size
+
+    # 4) サイズ表記が複数あり掛け算もない（「選べる」など）→ 判断できないので不採用
+    return None
