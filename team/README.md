@@ -59,12 +59,13 @@ S10 改善提案 ─ R27 改善提案 → 次サイクルの S2 へ
 | ファイル | 内容 | 状態 |
 |---|---|---|
 | [rules/decisions.md](rules/decisions.md) | 運営者が伝えた条件の記録 | 確定 |
-| [rules/tone.md](rules/tone.md) | トーンと構成 | 仮案（参考台本待ち） |
+| [rules/tone.md](rules/tone.md) | トーンと構成 | チーム案 |
+| [rules/reference-scripts.md](rules/reference-scripts.md) | Instagramの参考台本（リール・カルーセル・キャプション） | チーム案 |
 | [rules/ng-expressions.md](rules/ng-expressions.md) | 使ってはいけない表現 | 確定（運営者の追加待ち） |
 | [rules/ng-plans.md](rules/ng-plans.md) | 企画のNG条件 | 確定（運営者の追加待ち） |
 | [rules/metrics.md](rules/metrics.md) | 確認する指標 | 確定（目標値は4週間後に設定） |
 | [rules/compliance.md](rules/compliance.md) | 法定表記・規約 | 一部 [要確認] |
-| [rules/approval.md](rules/approval.md) | 運営者の承認が必要なもの | 仮案 |
+| [rules/approval.md](rules/approval.md) | 運営者の承認が必要なもの | 確定（自動公開） |
 
 運営者からの質問への回答や新しい条件は、`rules/decisions.md` に追記してから、該当するルールファイルを更新する。
 運営者への質問は [work/questions.md](work/questions.md) に集約する。

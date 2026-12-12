@@ -84,6 +84,8 @@ def layout(site: dict, title: str, body: str, path: str, description: str, jsonl
         + (f'<meta property="og:url" content="{e(base + path)}">' if base else "")
         + '<meta name="twitter:card" content="summary">'
     )
+    gsv = site.get("google_site_verification", "")
+    verify = f'<meta name="google-site-verification" content="{e(gsv)}">' if gsv else ""
     ld = "".join(
         f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (jsonld or [])
     )
@@ -95,6 +97,7 @@ def layout(site: dict, title: str, body: str, path: str, description: str, jsonl
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 {canonical}
+{verify}
 {og}
 <link rel="stylesheet" href="{rel}style.css">
 {ld}

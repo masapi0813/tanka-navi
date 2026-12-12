@@ -16,3 +16,9 @@
 | D09 | 2026-12-13 | 確認が必要な箇所は運営者に質問する | 有効 | R28（questions.md に集約） |
 | D10 | 2026-12-13 | 参考台本のトーンと構成、使ってはいけない表現、企画のNG条件、確認する指標はチームで相談して決める | 有効 | tone.md, ng-expressions.md, ng-plans.md, metrics.md |
 | D11 | 2026-12-13 | 将来、同じやり方でSNS運用も行う | 有効 | roles.yaml の paused 担当 |
+| D12 | 2026-12-13 | 参考台本は、マーケティングスキルの型をルールに合わせて使う | 有効 | reference-scripts.md, tone.md |
+| D13 | 2026-12-13 | 公開は自動でよい（運営者の承認は不要）。ただし表現チェックで判断に迷うものは公開せずに質問する | 有効 | approval.md, R22 |
+| D14 | 2026-12-13 | SNSはInstagramから始める | 有効 | reference-scripts.md, roles.yaml |
+| D15 | 2026-12-13 | SNSでは声は出すが、顔は出さない | 有効 | reference-scripts.md, R18, R21 |
+| D16 | 2026-12-13 | 楽天アフィリエイトの成果は運営者が共有する | 有効 | metrics.md, R25 |
+| D17 | 2026-12-13 | Google Search Console に登録する | 有効 | metrics.md, R05 |
