@@ -24,3 +24,4 @@
 | D17 | 2026-12-13 | Google Search Console に登録する | 有効 | metrics.md, R05 |
 | D18 | 2026-12-13 | Instagramの音声はAI音声（読み上げソフト）を使う | 有効 | reference-scripts.md, R21 |
 | D19 | 2026-12-13 | 報酬額を docs/pdca-log.md に書いてよい（リポジトリは公開されていることを運営者に伝えたうえで） | 有効 | metrics.md, R25 |
+| D20 | 2026-12-13 | 運営者が追加するNG表現・NG企画は現時点でなし（追加があれば随時反映） | 有効 | ng-expressions.md, ng-plans.md |
