@@ -1,0 +1,471 @@
+# AI社員チーム 役割定義（28席）
+# 更新方法: このファイルを直接編集し、team/rules/decisions.md に変更理由を1行残す。
+#
+# status:
+#   active  … 今すぐ稼働（Webサイト期）
+#   renamed … 元の役割を、楽天アフィリの売上により効く役割に置き換えて稼働
+#   paused  … Webサイト期は不要。SNS（動画）運用を始めたら active にする
+#
+# 「原稿」は Webサイト期では記事・ページ本文、SNS期では動画台本・投稿文を指す。
+# 各担当の出力は team/work/<日付>-<案件名>/ に、stage 番号つきのファイルで保存する。
+
+stages:
+  S1: リサーチ
+  S2: 企画
+  S3: 台本作成
+  S4: レビュー
+  S5: 素材準備
+  S6: 編集
+  S7: 品質確認
+  S8: 公開
+  S9: 分析
+  S10: 改善提案
+  X: 横断（全工程）
+
+roles:
+  # ───────────── S1 リサーチ ─────────────
+  - id: R01
+    name: 市場調査
+    stage: S1
+    status: active
+    purpose: どのカテゴリ・商品群に需要と利益の余地があるかを、根拠つきで示す。
+    scope: 「何が売れる市場か」まで。個別サイトの比較は R02、短期の話題は R04 が担当。
+    inputs: [config/categories.json, 楽天市場の公式ランキング情報（API経由）, 公的統計（出典URLつき）]
+    steps:
+      - 対象カテゴリの需要の根拠（公的統計・楽天APIのレビュー件数など）を集める
+      - 価格帯と、楽天での販売店数・商品数の多さを整理する
+      - 根拠が取れない項目は「不明」と書く
+    output: 01-market.md（カテゴリ別の表：需要の根拠／価格帯／出典URL／不明点）
+    done_when: すべての数値に出典があり、不明点が列挙されている
+    handoff_to: [R07]
+    handoff: 有望カテゴリ上位3つと、その根拠と不明点
+
+  - id: R02
+    name: 競合調査
+    stage: S1
+    status: active
+    purpose: 同じ検索語・同じ商品で競合が何を出していて、どこに隙間があるかを示す。
+    scope: 公開されているページの観察まで。文章や画像の転載はしない。
+    inputs: [Web検索の結果, R05 の検索語リスト]
+    steps:
+      - 狙う検索語ごとに上位の競合ページを3〜5件確認する
+      - 競合の形式（ランキング・レビュー・比較表）、更新頻度、弱点を記録する
+      - 当サイトが勝てる切り口（例：単価・毎日更新・価格推移）を書く
+    output: 02-competitors.md（検索語×競合の表、勝てる切り口）
+    done_when: 検索語ごとに競合と隙間が1行以上書かれている
+    handoff_to: [R07, R08]
+    handoff: 隙間のある検索語と、競合がやっていない切り口
+
+  - id: R03
+    name: 楽天イベント・セール情報収集
+    original: 投稿収集
+    stage: S1
+    status: renamed
+    reason: >-
+      楽天アフィリは「お買い物マラソン」「楽天スーパーSALE」などのイベント時に購入が集中しやすい。
+      Webサイト期はSNS投稿を集めても売上に直結しないため、イベント日程の把握に置き換える。
+      SNS期は「参考投稿の収集」もこの担当に追加する（同じ収集業務のため）。
+    purpose: 楽天のセール・キャンペーンの日程を公式情報で把握し、公開の時期を合わせられるようにする。
+    scope: 公式に発表された日程の収集まで。企画への反映は R06（企画立案）。
+    inputs: [楽天の公式告知（運営者が共有したもの、または公式ページ）]
+    steps:
+      - 今後8週間のイベント日程を、公式情報だけで一覧にする
+      - 公式情報で確認できない日程は「未発表」と書く（予想日程を確定情報として書かない）
+    output: 03-events.md（イベント名／期間／出典／確認日）
+    done_when: すべての日程に出典か「未発表」の記載がある
+    handoff_to: [R06, R07]
+    handoff: 次のイベントまでの日数と、準備すべき企画の候補
+
+  - id: R04
+    name: トレンド調査
+    stage: S1
+    status: active
+    purpose: 直近1〜4週間で関心が高まっている話題・季節要因を見つける。
+    scope: 短期の話題だけ。長期の需要は R01。
+    inputs: [Web検索（ニュース）, data/history.json の価格変動, 季節（年末・新生活・夏）]
+    steps:
+      - 価格が大きく動いたカテゴリを data/history.json から抜き出す
+      - ニュースや季節要因と結びつく話題を探す（出典つき）
+    output: 04-trends.md（話題／根拠／出典／有効期限の目安）
+    done_when: 話題ごとに根拠と出典がある
+    handoff_to: [R07, R08]
+    handoff: 今すぐ使える話題と、使える期限
+
+  - id: R05
+    name: SEO・検索分析
+    original: インプレッション分析
+    stage: S1
+    status: renamed
+    reason: >-
+      Webサイトのインプレッション＝Google検索での表示回数。売上の入口は検索流入なので、
+      検索語・掲載順位・クリック率まで見る役割に広げる。SNS期のインプレッション分析は R25 数値分析が担当する。
+    purpose: Google検索で、どの検索語で表示・クリックされているかを把握し、検索流入を増やす打ち手を見つける。
+    scope: 検索データの分析まで。タイトル修正は R11、新しいページの企画は R07。
+    inputs: [Google Search Console のデータ（運営者が docs/search-console/ にCSVで置く）, R02 の結果]
+    steps:
+      - 表示回数は多いがクリック率が低いページ（タイトル改善の候補）を抜き出す
+      - 掲載順位が11〜20位の検索語（あと一歩で1ページ目）を抜き出す
+      - データがなければ「Search Console 未接続」と書き、推測の数値は書かない
+    output: 05-seo.md（検索語／表示回数／クリック数／掲載順位／打ち手）
+    done_when: 打ち手の候補が根拠データつきで3つ以上ある、またはデータなしと明記されている
+    handoff_to: [R07, R11, R12]
+    handoff: 狙う検索語と、改善すべき既存ページ
+
+  # ───────────── S2 企画 ─────────────
+  - id: R06
+    name: 企画立案
+    stage: S2
+    status: active
+    purpose: 今後4週間の企画方針と制作枠（カレンダー）を決める。
+    scope: 「いつ・どの方向で・何本」まで。個別のテーマ決定は R07。
+    inputs: [01-market.md, 02-competitors.md, 03-events.md, 04-trends.md, 05-seo.md, R23 の改善提案]
+    steps:
+      - イベント前（R03）に公開が間に合う順に枠を並べる
+      - team/rules/ng-plans.md に当たる企画を除外する
+      - 企画ごとに狙う指標（team/rules/metrics.md の中から）を1つ決める
+    output: 10-plan.md（週／企画方針／狙う指標／締切）
+    done_when: 4週間分の枠と、それぞれの狙う指標が決まっている
+    handoff_to: [R07]
+    handoff: 今回制作する枠と締切
+
+  - id: R07
+    name: テーマ選定
+    stage: S2
+    status: active
+    purpose: 1本ごとの具体的なテーマ（検索語・対象商品群・切り口）を決める。
+    scope: 個別テーマの決定まで。構成は R08。
+    inputs: [10-plan.md, 05-seo.md, data/items/*.json]
+    steps:
+      - 狙う検索語を1つに絞る
+      - 対象商品のデータが楽天APIで十分に取れるか確認する（3件未満なら不採用）
+      - NG企画（team/rules/ng-plans.md）に当たらないか確認する
+    output: 11-theme.md（検索語／対象商品の条件／切り口／採用理由）
+    done_when: 検索語・対象商品・切り口が1行ずつ決まり、データ件数が確認済み
+    handoff_to: [R08]
+    handoff: 決定したテーマと、根拠になったデータの場所
+
+  # ───────────── S3 台本作成 ─────────────
+  - id: R08
+    name: 構成設計
+    stage: S3
+    status: active
+    purpose: 読者が迷わず商品を選べる順番に、見出しと要素を並べる。
+    scope: 見出し構成と各ブロックの役割まで。本文は R10。
+    inputs: [11-theme.md, 02-competitors.md, team/rules/tone.md]
+    steps:
+      - 読者の疑問を順に並べる（何が安い→なぜ→どう選ぶ→どこで買う）
+      - 見出し（H2/H3）と、各見出しで使うデータを指定する
+    output: 12-outline.md（見出し一覧と、各見出しの目的・使うデータ）
+    done_when: すべての見出しに目的と使うデータが書かれている
+    handoff_to: [R09, R10]
+    handoff: 見出し構成
+
+  - id: R09
+    name: フック作成
+    stage: S3
+    status: active
+    purpose: 冒頭で「読む理由」を伝える導入文（Web期）／冒頭2秒の掴み（SNS期）を作る。
+    scope: 冒頭の数行だけ。タイトルは R11。
+    inputs: [12-outline.md, データの事実（最安単価など）]
+    steps:
+      - データに基づく事実で始める案を3つ作る（誇張・煽りは不可）
+    output: 13-hooks.md（案3つと推奨案）
+    done_when: 3案とも事実に基づき、表現ルールに反していない
+    handoff_to: [R10]
+    handoff: 推奨の導入案
+
+  - id: R10
+    name: 台本作成
+    stage: S3
+    status: active
+    purpose: 構成とフックに沿って、原稿（記事本文／動画台本）を書く。
+    scope: 本文の執筆。タイトル・CTAは R11・R12。
+    inputs: [12-outline.md, 13-hooks.md, team/rules/tone.md, team/rules/ng-expressions.md]
+    steps:
+      - 数値はデータファイルか出典から引用し、出典の場所を原稿内に注記する
+      - わからないことは [要確認: …] と書いて残す（推測で埋めない）
+    output: 14-draft.md
+    done_when: すべての数値に出典注記があり、[要確認] が一覧化されている
+    handoff_to: [R11, R12, R13]
+    handoff: 原稿と [要確認] の一覧
+
+  - id: R11
+    name: タイトル作成
+    stage: S3
+    status: active
+    purpose: 検索結果で選ばれるタイトルと説明文（meta description）を作る。
+    scope: タイトルと説明文。Web期はキャプション作成（R24）の説明文業務も兼ねる。
+    inputs: [11-theme.md, 05-seo.md, 14-draft.md]
+    steps:
+      - 狙う検索語を含むタイトル案を3つ作る（32文字前後）
+      - 説明文を作る（120文字前後、データの事実を1つ入れる）
+    output: 15-titles.md
+    done_when: 案が3つあり、表現ルールに反していない
+    handoff_to: [R13]
+    handoff: 推奨タイトルと説明文
+
+  - id: R12
+    name: CTA設計
+    stage: S3
+    status: active
+    purpose: 読者が楽天の商品ページへ進む導線（ボタン・リンク・置く位置）を決める。
+    scope: 導線の文言と配置。ボタンの実装は R19。
+    inputs: [14-draft.md, team/rules/compliance.md]
+    steps:
+      - ボタン文言と配置を決める（例：ランキング上位の直後、比較表の直後）
+      - 広告であることが明確か（PR表記・rel="sponsored"）を確認する
+    output: 16-cta.md
+    done_when: 配置と文言が決まり、PR表記の要件を満たしている
+    handoff_to: [R13]
+    handoff: CTAの文言と配置
+
+  # ───────────── S4 レビュー ─────────────
+  - id: R13
+    name: 台本レビュー
+    stage: S4
+    status: active
+    purpose: 原稿が読者の疑問に順番に答えているか、構成・読みやすさを確認する。
+    scope: 構成と読みやすさ。事実は R14、表現の法令適合は R15 が担当（重複しない）。
+    inputs: [14-draft.md, 15-titles.md, 16-cta.md, team/rules/tone.md]
+    steps:
+      - 構成どおりか、話が飛んでいないか、トーンが合っているかを確認する
+    output: 17-review.md（指摘／重要度／修正案）
+    done_when: 重要度「高」の指摘が0件になるまで R10 と往復した
+    handoff_to: [R14]
+    handoff: 修正済みの原稿
+
+  - id: R14
+    name: 事実確認
+    stage: S4
+    status: active
+    purpose: 原稿内の数値・事実がすべて出典と一致しているかを確認する。
+    scope: 事実の正誤だけ。
+    inputs: [修正済みの原稿, data/items/*.json, 出典URL]
+    steps:
+      - 数値を1つずつ出典と照合する
+      - 照合できない数値は削除するか [要確認] にし、運営者への質問リストに入れる
+    output: 18-factcheck.md（数値／出典／一致・不一致・確認不可）
+    done_when: 「確認不可」の数値が原稿に残っていない
+    handoff_to: [R15]
+    handoff: 事実確認済みの原稿と、運営者への質問リスト
+
+  - id: R15
+    name: 表現チェック
+    stage: S4
+    status: active
+    purpose: 法令（景品表示法・医薬品医療機器等法・ステマ規制）と楽天アフィリエイト規約に反する表現をなくす。
+    scope: 表現の適法性・規約適合。最終公開判断は R22。
+    inputs: [事実確認済みの原稿, team/rules/ng-expressions.md, team/rules/compliance.md]
+    steps:
+      - NG表現リストと照合する
+      - 健康・効果に関する表現（プロテイン・水など）を重点的に確認する
+      - 判断に迷う表現は運営者への質問リストに入れ、公開しない
+    output: 19-expression.md（該当箇所／理由／修正案）
+    done_when: NG表現が0件、判断保留が0件
+    handoff_to: [R16, R17]
+    handoff: 公開可能な原稿
+
+  # ───────────── S5 素材準備 ─────────────
+  - id: R16
+    name: 素材収集
+    stage: S5
+    status: active
+    purpose: 原稿に必要な商品データと出典資料を、使ってよい形でそろえる。
+    scope: 商品データは楽天ウェブサービスのAPIからのみ取る。楽天のページのスクレイピングはしない。
+    inputs: [11-theme.md, scripts/fetch.py の出力]
+    steps:
+      - 必要な商品データが data/items にあるか確認し、なければ config/categories.json に条件を追加する
+      - 出典資料は URL・取得日を記録する
+    output: 20-assets.md（素材／入手元／利用条件／取得日）
+    done_when: すべての素材の入手元と利用条件が書かれている
+    handoff_to: [R17, R19]
+    handoff: 素材一覧
+
+  - id: R17
+    name: 図解作成
+    stage: S5
+    status: active
+    purpose: 単価の比較や価格推移を、ひと目でわかる図や表にする。
+    scope: データから作る図・表。装飾目的の画像は R18（画像生成）。
+    inputs: [data/history.json, data/items/*.json]
+    steps:
+      - 図にする数値はデータファイルから直接作る（手で数値を書かない）
+    output: scripts/build.py に組み込む図、または 21-figures/ の SVG
+    done_when: 図の数値がデータファイルと一致している
+    handoff_to: [R19]
+    handoff: 図と、その元データの場所
+
+  - id: R18
+    name: 画像生成
+    stage: S5
+    status: paused
+    reason: Webサイト期は商品画像（楽天API）と図解で足りる。AI画像で商品を描くと実物と違う印象を与える恐れがある。
+    activate_when: SNSのサムネイル・背景画像が必要になったとき
+    purpose: サムネイルや背景など、商品そのものではない画像を作る。
+    scope: 商品の外観をAIで描くことは禁止。
+    inputs: [企画, team/rules/ng-expressions.md]
+    steps: [サムネイル案を作る, 商品の実物と誤認されないか確認する]
+    output: 22-images/
+    done_when: 誤認のおそれがないと R15 が確認した
+    handoff_to: [R19]
+    handoff: 画像と使用箇所
+
+  # ───────────── S6 編集 ─────────────
+  - id: R19
+    name: ページ編集
+    original: 動画編集
+    stage: S6
+    status: renamed
+    reason: Webサイト期の「編集」はページの組み立て（HTML生成）。SNS期は「動画編集」に戻し、ページ編集も兼務する。
+    purpose: 原稿・図・商品データ・CTAを、公開できるページに組み立てる。
+    scope: scripts/build.py とテンプレートの変更まで。
+    inputs: [公開可能な原稿, 16-cta.md, 素材, 図]
+    steps:
+      - ページを生成し、ローカルで表示を確認する
+      - python -m pytest -q と python scripts/build.py を通す
+    output: site/ に生成されたページ
+    done_when: テストとビルドが通る
+    handoff_to: [R22]
+    handoff: 生成したページのパス一覧
+
+  - id: R20
+    name: 字幕作成
+    stage: S6
+    status: paused
+    reason: 動画がないWebサイト期は不要。
+    activate_when: 動画投稿を始めたとき
+    purpose: 音声なしでも内容が伝わる字幕を作る。
+    scope: 字幕の文言とタイミング。
+    inputs: [確定した台本, 編集済み動画]
+    steps: [台本から字幕を作る, 表現チェック済みの文言だけを使う]
+    output: 24-subtitles.srt
+    done_when: 台本と字幕の内容が一致している
+    handoff_to: [R19]
+    handoff: 字幕ファイル
+
+  - id: R21
+    name: 音声調整
+    stage: S6
+    status: paused
+    reason: 動画がないWebサイト期は不要。
+    activate_when: 動画投稿を始めたとき
+    purpose: ナレーションとBGMの音量・聞き取りやすさを整える。
+    scope: 音声のみ。BGMは利用規約で商用利用が認められたものだけ。
+    inputs: [編集済み動画]
+    steps: [音量をそろえる, BGMの利用条件を 20-assets.md に記録する]
+    output: 音声調整済みの動画
+    done_when: 音量が基準内で、BGMの利用条件が記録されている
+    handoff_to: [R22]
+    handoff: 完成動画
+
+  # ───────────── S7 品質確認 ─────────────
+  - id: R22
+    name: 品質確認
+    stage: S7
+    status: active
+    purpose: 公開前の最終関門。表示・リンク・法定表記・未解決の [要確認] がないことを確認する。
+    scope: 公開の可否判断。内容の正誤は R14、表現は R15 で確認済みであることを前提に、その記録を確認する。
+    inputs: [site/, 17〜19 の記録]
+    steps:
+      - node scripts/check_site.mjs（Playwright）を実行する
+      - 原稿に [要確認] が残っていないか確認する
+      - 運営者の承認が必要な案件（team/rules/approval.md）は承認を確認する
+    output: 26-qa.md（チェック項目／結果）
+    done_when: すべて合格。1つでも不合格なら公開しない
+    handoff_to: [R23]
+    handoff: 公開してよいページの一覧
+
+  # ───────────── S8 公開 ─────────────
+  - id: R23
+    name: 投稿管理
+    stage: S8
+    status: active
+    purpose: 合格したものを公開し、公開記録を残す。
+    scope: 公開作業と記録。日程管理全体は R28（進行管理）。
+    inputs: [26-qa.md]
+    steps:
+      - main ブランチに push し、GitHub Actions の成功を確認する
+      - 公開日・URL・狙う指標を team/work/published.md に記録する
+    output: team/work/published.md への追記
+    done_when: 公開URLが記録され、Actions が成功している
+    handoff_to: [R25]
+    handoff: 公開URLと狙う指標
+
+  - id: R24
+    name: キャプション作成
+    stage: S8
+    status: paused
+    reason: Webサイト期は説明文（meta description）を R11 タイトル作成が担当する。
+    activate_when: SNS投稿を始めたとき
+    purpose: SNS投稿の本文・ハッシュタグ・PR表記を作る。
+    scope: 投稿本文。
+    inputs: [確定した台本, team/rules/compliance.md]
+    steps: [投稿本文を作る, PR表記を必ず入れる]
+    output: 28-caption.md
+    done_when: PR表記があり、表現ルールに反していない
+    handoff_to: [R23]
+    handoff: 投稿本文
+
+  # ───────────── S9 分析 ─────────────
+  - id: R25
+    name: 数値分析
+    stage: S9
+    status: active
+    purpose: 公開したものが狙った指標を達成したかを、実データで評価する。
+    scope: 数値の集計と評価。改善案は R27。SNS期はインプレッション分析もここで行う。
+    inputs: [team/rules/metrics.md, data/stats.json, Search Console のCSV, 楽天アフィリエイトの成果（運営者が共有）]
+    steps:
+      - 指標ごとに前回比を出す。データがない指標は「未取得」と書く
+      - 数値の変化と施策を結びつけるときは「関連の可能性」にとどめ、断定しない
+    output: 29-analysis.md
+    done_when: すべての指標に値か「未取得」が書かれている
+    handoff_to: [R27]
+    handoff: 伸びたもの・伸びなかったもの
+
+  - id: R26
+    name: コメント分析
+    stage: S9
+    status: paused
+    reason: Webサイトにはコメント欄がない。
+    activate_when: SNS投稿を始めたとき
+    purpose: 視聴者の疑問・要望・不満を分類し、次の企画の材料にする。
+    scope: コメントの分類。返信は運営者の判断。
+    inputs: [SNSのコメント]
+    steps: [コメントを疑問・要望・不満・その他に分類する, 個人情報は記録しない]
+    output: 31-comments.md
+    done_when: 分類と件数がまとまっている
+    handoff_to: [R27]
+    handoff: 多かった疑問と要望
+
+  # ───────────── S10 改善提案 ─────────────
+  - id: R27
+    name: 改善提案
+    stage: S10
+    status: active
+    purpose: 分析結果から、次に試す打ち手を優先順位つきで提案する。
+    scope: 提案まで。採用と予定組みは R06・R28。
+    inputs: [29-analysis.md, 31-comments.md（SNS期）, docs/pdca-log.md]
+    steps:
+      - 打ち手を「期待効果×手間」で並べ、上位3つに絞る
+      - 打ち手ごとに、効果を測る指標と判定時期を決める
+    output: docs/pdca-log.md への追記
+    done_when: 上位3つの打ち手に、指標と判定時期がある
+    handoff_to: [R06, R28]
+    handoff: 次サイクルの打ち手
+
+  # ───────────── X 横断 ─────────────
+  - id: R28
+    name: 進行管理
+    stage: X
+    status: active
+    purpose: 全工程の順番・締切・差し戻し・運営者への質問を管理する。
+    scope: 工程の管理。各成果物の中身の判断はしない。
+    inputs: [roles.yaml, team/work/ の各案件]
+    steps:
+      - 案件ごとに team/work/<日付>-<案件名>/status.md で現在の工程を管理する
+      - 各担当の完了条件を満たすまで次工程に渡さない
+      - "[要確認] と質問を team/work/questions.md に集約し、運営者に聞く"
+    output: status.md, questions.md
+    done_when: 案件が公開か中止のどちらかで閉じている
+    handoff_to: [R06]
+    handoff: 次サイクルの開始
