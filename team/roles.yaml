@@ -349,12 +349,12 @@ roles:
     status: paused
     reason: 動画がないWebサイト期は不要。
     activate_when: 動画投稿を始めたとき
-    purpose: ナレーションとBGMの音量・聞き取りやすさを整える。
+    purpose: 確定した台本からAI音声のナレーションを作り（D18）、BGMとの音量・聞き取りやすさを整える。
     scope: 音声のみ。BGMは利用規約で商用利用が認められたものだけ。
     inputs: [編集済み動画]
-    steps: [音量をそろえる, BGMの利用条件を 20-assets.md に記録する]
+    steps: [台本からAI音声を生成する（利用規約を確認済みのソフトだけ）, 読み間違い（商品名・数字・単位）を直す, 音量をそろえる, AI音声とBGMの利用条件を R16 の素材一覧に記録する]
     output: 音声調整済みの動画
-    done_when: 音量が基準内で、BGMの利用条件が記録されている
+    done_when: 読み間違いがなく、音量が基準内で、AI音声とBGMの利用条件が記録されている
     handoff_to: [R22]
     handoff: 完成動画
 

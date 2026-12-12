@@ -22,3 +22,5 @@
 | D15 | 2026-12-13 | SNSでは声は出すが、顔は出さない | 有効 | reference-scripts.md, R18, R21 |
 | D16 | 2026-12-13 | 楽天アフィリエイトの成果は運営者が共有する | 有効 | metrics.md, R25 |
 | D17 | 2026-12-13 | Google Search Console に登録する | 有効 | metrics.md, R05 |
+| D18 | 2026-12-13 | Instagramの音声はAI音声（読み上げソフト）を使う | 有効 | reference-scripts.md, R21 |
+| D19 | 2026-12-13 | 報酬額を docs/pdca-log.md に書いてよい（リポジトリは公開されていることを運営者に伝えたうえで） | 有効 | metrics.md, R25 |
