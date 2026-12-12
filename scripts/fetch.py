@@ -122,8 +122,9 @@ def build_ranking(cat: dict, raw_items: list[dict]) -> tuple[list[dict], dict]:
 def main() -> int:
     for var in ("RAKUTEN_APP_ID", "RAKUTEN_ACCESS_KEY"):
         if not os.environ.get(var):
-            print(f"環境変数 {var} がありません。", file=sys.stderr)
-            return 1
+            # キー登録前でもサイトの枠組みは公開できるよう、失敗扱いにしない
+            print(f"::warning::{var} が未設定のため、商品の取得をスキップしました")
+            return 0
     config = json.loads((ROOT / "config/categories.json").read_text(encoding="utf-8"))
     now = dt.datetime.now(JST)
     out_dir = ROOT / "data/items"
