@@ -6,12 +6,14 @@ import html
 import json
 import os
 import shutil
+import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site"
 JST = dt.timezone(dt.timedelta(hours=9))
 UNIT_LABEL = {"weight": ("kg", "1kgあたり"), "volume": ("L", "1Lあたり")}
+MIN_ITEMS_FOR_PAGE = 3  # これ未満のサブページは薄いページになるので出さない
 
 e = html.escape
 
@@ -55,10 +57,36 @@ def sparkline(series: dict[str, float]) -> str:
     )
 
 
-def layout(site: dict, title: str, body: str, path: str, description: str) -> str:
+def trend_sentence(series: dict[str, float], u: str) -> str:
+    pts = sorted(series.items())
+    if len(pts) < 2:
+        return ""
+    today = pts[-1][1]
+    week = [v for d, v in pts[-8:-1]]
+    if not week:
+        return ""
+    ref = week[0]
+    diff = today - ref
+    if abs(diff) < 0.5:
+        return f"最安単価は1週間前とほぼ同じ水準です。"
+    word = "値下がり" if diff < 0 else "値上がり"
+    return f"最安単価は{len(week)}日前と比べて{abs(diff):,.0f}円/{u}（{abs(diff) / ref * 100:.1f}%）{word}しています。"
+
+
+def layout(site: dict, title: str, body: str, path: str, description: str, jsonld: list | None = None) -> str:
     base = site["base_url"].rstrip("/")
+    depth = path.strip("/").count("/") + 1 if path.strip("/") else 0
+    rel = "../" * depth
     canonical = f'<link rel="canonical" href="{e(base + path)}">' if base else ""
-    rel = "../" * path.strip("/").count("/") + ("../" if path.strip("/") else "")
+    og = (
+        f'<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}">'
+        f'<meta property="og:description" content="{e(description)}"><meta property="og:site_name" content="{e(site["name"])}">'
+        + (f'<meta property="og:url" content="{e(base + path)}">' if base else "")
+        + '<meta name="twitter:card" content="summary">'
+    )
+    ld = "".join(
+        f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (jsonld or [])
+    )
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -67,7 +95,9 @@ def layout(site: dict, title: str, body: str, path: str, description: str) -> st
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 {canonical}
+{og}
 <link rel="stylesheet" href="{rel}style.css">
+{ld}
 </head>
 <body>
 <header class="site-header">
@@ -93,7 +123,7 @@ def item_rows(items: list[dict], unit: str) -> str:
     rows = []
     for i, it in enumerate(items, 1):
         img = (
-            f'<img src="{e(it["image"])}" alt="" loading="lazy" width="100" height="100">'
+            f'<img src="{e(it["image"])}" alt="{e(it["name"][:40])}" loading="lazy" width="100" height="100">'
             if it["image"]
             else ""
         )
@@ -117,14 +147,64 @@ def item_rows(items: list[dict], unit: str) -> str:
     return "\n".join(rows)
 
 
+def summary_sentence(label: str, items: list[dict], prices: list[float], unit: str) -> str:
+    """データから毎日変わる要約文を作る（ページごとに固有の本文になる）。"""
+    if not items:
+        return ""
+    u, per = UNIT_LABEL[unit]
+    top = items[0]
+    s = (
+        f"本日の{e(label)}の最安は<strong>{per}{top['unit_price']:,.0f}円</strong>"
+        f"（{e(top['shop'])}・{fmt_total(top['total'], unit)} {top['price']:,}円）です。"
+    )
+    if len(prices) >= 5:
+        med = statistics.median(prices)
+        s += (
+            f"比較した{len(prices)}商品の単価の中央値は{med:,.0f}円/{u}で、"
+            f"最安の商品は中央値より{(1 - top['unit_price'] / med) * 100:.0f}%安くなっています。"
+        )
+    return f"<p class=\"summary\">{s}</p>"
+
+
+def ld_itemlist(items: list[dict], base: str, path: str) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "url": base + path if base else path,
+        "numberOfItems": len(items),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": it["name"][:100], "url": it["url"]}
+            for i, it in enumerate(items, 1)
+        ],
+    }
+
+
+def ld_breadcrumb(crumbs: list[tuple[str, str]], base: str) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": n, **({"item": base + p} if base else {})}
+            for i, (n, p) in enumerate(crumbs, 1)
+        ],
+    }
+
+
 def load(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def fmt_updated(iso: str | None) -> str | None:
+    if not iso:
+        return None
+    return dt.datetime.fromisoformat(iso).astimezone(JST).strftime("%Y年%m月%d日 %H:%M")
 
 
 def main() -> None:
     config = load(ROOT / "config/categories.json", {})
     site = dict(config["site"])
-    site["base_url"] = os.environ.get("SITE_URL", site.get("base_url", ""))
+    site["base_url"] = os.environ.get("SITE_URL", site.get("base_url", "")).rstrip("/")
+    base = site["base_url"]
     history = load(ROOT / "data/history.json", {})
 
     if OUT.exists():
@@ -133,20 +213,73 @@ def main() -> None:
     shutil.copy(ROOT / "static/style.css", OUT / "style.css")
     (OUT / ".nojekyll").write_text("")
 
+    def write(path: str, html_text: str) -> None:
+        d = OUT / path.strip("/")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(html_text, encoding="utf-8")
+        pages.append(path)
+
     cards = []
-    pages = ["/"]
+    pages: list[str] = []
     for cat in config["categories"]:
-        data = load(ROOT / f"data/items/{cat['slug']}.json", {"updated": None, "items": []})
+        data = load(ROOT / f"data/items/{cat['slug']}.json", {"updated": None, "items": [], "sub": {}})
         items = data["items"]
         u, per = UNIT_LABEL[cat["unit"]]
-        updated = (
-            dt.datetime.fromisoformat(data["updated"]).astimezone(JST).strftime("%Y年%m月%d日 %H:%M")
-            if data["updated"]
-            else None
-        )
-        path = f"/{cat['slug']}/"
-        pages.append(path)
-        title = f"{cat['name']}の{per}価格ランキング【毎日更新】| {site['name']}"
+        updated = fmt_updated(data["updated"])
+        updated_html = f'<p class="updated">最終更新: {updated}（毎日自動更新）</p>' if updated else ""
+        cat_path = f"/{cat['slug']}/"
+
+        # 条件別ページ（十分な商品数があるものだけ）
+        live_subs = [
+            s for s in cat.get("subpages", []) if len(data.get("sub", {}).get(s["slug"], [])) >= MIN_ITEMS_FOR_PAGE
+        ]
+
+        def sub_nav(current: str | None) -> str:
+            if not live_subs:
+                return ""
+            links = []
+            for s in live_subs:
+                label = f"{cat['name']} {s['name']}"
+                href = f"{'../' if current else ''}{s['slug']}/"
+                if s["slug"] == current:
+                    links.append(f'<span class="chip on">{e(label)}</span>')
+                else:
+                    links.append(f'<a class="chip" href="{href}">{e(label)}</a>')
+            all_link = (
+                f'<a class="chip" href="../">{e(cat["name"])}すべて</a>' if current else
+                f'<span class="chip on">{e(cat["name"])}すべて</span>'
+            )
+            return f'<nav class="chips" aria-label="条件で絞り込む">{all_link}{"".join(links)}</nav>'
+
+        for s in live_subs:
+            sitems = data["sub"][s["slug"]]
+            label = f"{cat['name']} {s['name']}"
+            path = f"{cat_path}{s['slug']}/"
+            hist = history.get(f"{cat['slug']}/{s['slug']}", {})
+            title = f"{label}の{per}最安ランキング【毎日更新】｜{site['name']}"
+            desc = (
+                f"楽天市場の{label}を{per}の価格で比較。本日の最安は{per}{sitems[0]['unit_price']:,.0f}円。"
+                f"送料込みの商品だけを単価の安い順に毎日自動更新しています。"
+            )
+            body = f"""
+<nav class="crumb"><a href="../../">トップ</a> › <a href="../">{e(cat['name'])}</a> › {e(s['name'])}</nav>
+<h1>{e(label)}の{per}価格ランキング</h1>
+{updated_html}
+{summary_sentence(label, sitems, [x['unit_price'] for x in sitems], cat['unit'])}
+{sub_nav(s['slug'])}
+<section><h2>{e(label)} 単価の安い順</h2><ol class="items">{item_rows(sitems, cat['unit'])}</ol></section>
+<section class="trend"><h2>{e(label)}の最安単価の推移</h2><p>{trend_sentence(hist, u)}</p>{sparkline(hist)}</section>
+<section class="guide"><h2>{e(cat['name'])}の選び方</h2><p>{e(cat['guide'])}</p></section>
+<p class="method">※ 送料込みの商品のみを対象に、商品名から容量を読み取って{per}の価格を計算しています。容量が読み取れない商品や「選べる」商品は除外しています。</p>
+"""
+            jsonld = [
+                ld_breadcrumb([("トップ", "/"), (cat["name"], cat_path), (s["name"], path)], base),
+                ld_itemlist(sitems, base, path),
+            ]
+            write(path, layout(site, title, body, path, desc, jsonld))
+
+        title = f"{cat['name']}の{per}価格ランキング【毎日更新】｜{site['name']}"
+        hist = history.get(cat["slug"], {})
         if items:
             listing = f'<ol class="items">{item_rows(items, cat["unit"])}</ol>'
         else:
@@ -154,17 +287,20 @@ def main() -> None:
         body = f"""
 <nav class="crumb"><a href="../">トップ</a> › {e(cat['name'])}</nav>
 <h1>{e(cat['name'])}の{per}価格ランキング</h1>
-<p class="updated">{'最終更新: ' + updated + '（毎日自動更新）' if updated else ''}</p>
-<p>楽天市場で販売中の{e(cat['name'])}を、<strong>送料込みの商品</strong>に絞って{per}の価格が安い順に並べています。
-商品名から容量を自動で読み取って計算しているため、容量を判別できない商品や「選べる」タイプの商品は対象外です。</p>
-<section class="trend"><h2>最安単価の推移</h2>{sparkline(history.get(cat['slug'], {}))}</section>
+{updated_html}
+{summary_sentence(cat['name'], items, data.get('all_unit_prices', []), cat['unit'])}
+<p>楽天市場で販売中の{e(cat['name'])}を、<strong>送料込みの商品</strong>に絞って{per}の価格が安い順に並べています。</p>
+{sub_nav(None)}
 <section><h2>ランキング</h2>{listing}</section>
+<section class="trend"><h2>最安単価の推移</h2><p>{trend_sentence(hist, u)}</p>{sparkline(hist)}</section>
 <section class="guide"><h2>{e(cat['name'])}の選び方</h2><p>{e(cat['guide'])}</p></section>
+<p class="method">※ 商品名から容量を自動で読み取って計算しているため、容量を判別できない商品や「選べる」タイプの商品は対象外です。</p>
 """
-        out = OUT / cat["slug"]
-        out.mkdir()
         desc = f"楽天市場の{cat['name']}を{per}の価格で比較。送料込みの商品を単価の安い順に毎日自動更新。"
-        (out / "index.html").write_text(layout(site, title, body, path, desc), encoding="utf-8")
+        jsonld = [ld_breadcrumb([("トップ", "/"), (cat["name"], cat_path)], base)]
+        if items:
+            jsonld.append(ld_itemlist(items, base, cat_path))
+        write(cat_path, layout(site, title, body, cat_path, desc, jsonld))
 
         top = items[0] if items else None
         best = (
@@ -173,8 +309,11 @@ def main() -> None:
             if top
             else '<p class="muted">準備中</p>'
         )
+        sublinks = "".join(f'<li><a href="{cat["slug"]}/{s["slug"]}/">{e(s["name"])}</a></li>' for s in live_subs)
         cards.append(
-            f'<a class="card" href="{cat["slug"]}/"><h2>{e(cat["name"])}</h2>{best}<span class="more">ランキングを見る →</span></a>'
+            f'<div class="card"><h2><a href="{cat["slug"]}/">{e(cat["name"])}</a></h2>{best}'
+            f'{"<ul class=sublinks>" + sublinks + "</ul>" if sublinks else ""}'
+            f'<a class="more" href="{cat["slug"]}/">ランキングを見る →</a></div>'
         )
 
     index_body = f"""
@@ -185,10 +324,8 @@ def main() -> None:
 </section>
 <div class="cards">{''.join(cards)}</div>
 """
-    (OUT / "index.html").write_text(
-        layout(site, f"{site['name']}｜{site['tagline']}", index_body, "/", site["tagline"]),
-        encoding="utf-8",
-    )
+    web = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], **({"url": base + "/"} if base else {})}
+    write("/", layout(site, f"{site['name']}｜{site['tagline']}", index_body, "/", site["tagline"], [web]))
 
     static_pages = {
         "about": (
@@ -209,17 +346,12 @@ def main() -> None:
         ),
     }
     for slug, (title, body) in static_pages.items():
-        out = OUT / slug
-        out.mkdir()
         path = f"/{slug}/"
-        pages.append(path)
-        (out / "index.html").write_text(
-            layout(site, f"{title}｜{site['name']}", body, path, title), encoding="utf-8"
-        )
+        write(path, layout(site, f"{title}｜{site['name']}", body, path, title))
 
-    base = site["base_url"].rstrip("/")
     if base:
-        urls = "".join(f"<url><loc>{e(base + p)}</loc></url>" for p in pages)
+        today = dt.datetime.now(JST).strftime("%Y-%m-%d")
+        urls = "".join(f"<url><loc>{e(base + p)}</loc><lastmod>{today}</lastmod></url>" for p in pages)
         (OUT / "sitemap.xml").write_text(
             f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',
             encoding="utf-8",

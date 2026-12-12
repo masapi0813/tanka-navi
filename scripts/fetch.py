@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from unitparse import parse_total
+from unitparse import normalize, parse_total
 
 ROOT = Path(__file__).resolve().parents[1]
 ENDPOINT = os.environ.get(
@@ -92,6 +92,9 @@ def build_ranking(cat: dict, raw_items: list[dict]) -> tuple[list[dict], dict]:
         total = parse_total(name, cat["unit"])
         if total is None:
             stats["unparsed"] += 1
+            stats.setdefault("unparsed_samples", [])
+            if len(stats["unparsed_samples"]) < 15:
+                stats["unparsed_samples"].append(name[:120])
             continue
         if not (cat["min_total"] <= total <= cat["max_total"]):
             stats["out_of_range"] += 1
@@ -116,7 +119,24 @@ def build_ranking(cat: dict, raw_items: list[dict]) -> tuple[list[dict], dict]:
             }
         )
     ranked.sort(key=lambda x: (x["unit_price"], -x["review_count"]))
-    return ranked[:RANK_SIZE], stats
+    return ranked, stats
+
+
+def select_sub(items: list[dict], sub: dict) -> list[dict]:
+    """サブページの条件（含む語・除外語・総量）で絞り込む。"""
+    out = []
+    for it in items:
+        name = normalize(it["name"])
+        if sub.get("include") and not any(normalize(w) in name for w in sub["include"]):
+            continue
+        if sub.get("exclude") and any(normalize(w) in name for w in sub["exclude"]):
+            continue
+        if "total" in sub and abs(it["total"] - sub["total"]) > 1e-6:
+            continue
+        if "min_total" in sub and it["total"] < sub["min_total"]:
+            continue
+        out.append(it)
+    return out[:RANK_SIZE]
 
 
 def main() -> int:
@@ -133,26 +153,51 @@ def main() -> int:
     history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {}
     today = now.strftime("%Y-%m-%d")
 
+    stats_path = ROOT / "data/stats.json"
+    all_stats = json.loads(stats_path.read_text(encoding="utf-8")) if stats_path.exists() else {}
+    day_stats = {}
+
+    def search(kw: str, combos) -> list[dict]:
+        got: list[dict] = []
+        for sort, page in combos:
+            try:
+                got += api_search(kw, page, sort)
+            except RuntimeError as e:
+                print(f"{kw} p{page}: {e}", file=sys.stderr)
+            time.sleep(REQUEST_INTERVAL)
+        return got
+
     for cat in config["categories"]:
         raw: list[dict] = []
         for kw in cat["keywords"]:
-            for sort, page in (("standard", 1), ("standard", 2), ("-reviewCount", 1)):
-                try:
-                    raw += api_search(kw, page, sort)
-                except RuntimeError as e:
-                    print(f"[{cat['slug']}] {kw} p{page}: {e}", file=sys.stderr)
-                time.sleep(REQUEST_INTERVAL)
+            raw += search(kw, (("standard", 1), ("standard", 2), ("-reviewCount", 1)))
+        for sub in cat.get("subpages", []):
+            raw += search(sub["keyword"], (("standard", 1), ("-reviewCount", 1)))
         ranked, stats = build_ranking(cat, raw)
-        print(f"[{cat['slug']}] {stats} -> ranked {len(ranked)}")
+        subs = {sub["slug"]: select_sub(ranked, sub) for sub in cat.get("subpages", [])}
+        stats["ranked"] = len(ranked)
+        stats["subpages"] = {k: len(v) for k, v in subs.items()}
+        day_stats[cat["slug"]] = stats
+        print(f"[{cat['slug']}] fetched={stats['fetched']} ranked={len(ranked)} unparsed={stats['unparsed']} subs={stats['subpages']}")
         if not ranked:
             print(f"[{cat['slug']}] 0件のため前回データを維持します", file=sys.stderr)
             continue
         (out_dir / f"{cat['slug']}.json").write_text(
-            json.dumps({"updated": now.isoformat(), "items": ranked}, ensure_ascii=False, indent=1),
+            json.dumps(
+                {"updated": now.isoformat(), "pool_size": len(ranked), "items": ranked[:RANK_SIZE],
+                 "all_unit_prices": [x["unit_price"] for x in ranked], "sub": subs},
+                ensure_ascii=False, indent=1),
             encoding="utf-8",
         )
         history.setdefault(cat["slug"], {})[today] = ranked[0]["unit_price"]
+        for k, v in subs.items():
+            if v:
+                history.setdefault(f"{cat['slug']}/{k}", {})[today] = v[0]["unit_price"]
 
+    all_stats[today] = day_stats
+    for old in sorted(all_stats)[:-60]:
+        del all_stats[old]
+    stats_path.write_text(json.dumps(all_stats, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     history_path.write_text(json.dumps(history, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     return 0
 

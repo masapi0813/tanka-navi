@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from fetch import build_ranking  # noqa: E402
+from fetch import build_ranking, select_sub  # noqa: E402
 
 CAT = {"unit": "weight", "ng_words": ["選べる"], "min_total": 2000, "max_total": 60000}
 
@@ -26,4 +26,18 @@ def test_ranking_filters_and_sorts():
     ranked, stats = build_ranking(CAT, raw)
     assert [r["code"] for r in ranked] == ["b", "a"]
     assert ranked[0]["unit_price"] == 700.0
-    assert stats == {"fetched": 7, "ng": 1, "unparsed": 1, "postage": 1, "out_of_range": 1}
+    assert {k: stats[k] for k in ("fetched", "ng", "unparsed", "postage", "out_of_range")} == \
+        {"fetched": 7, "ng": 1, "unparsed": 1, "postage": 1, "out_of_range": 1}
+    assert stats["unparsed_samples"] == ["米 おいしい"]
+
+
+def test_select_sub():
+    items = [
+        {"name": "無洗米 10kg", "total": 10000},
+        {"name": "コシヒカリ 5kg", "total": 5000},
+        {"name": "ｺｼﾋｶﾘ 無洗米 5kg", "total": 5000},
+    ]
+    assert [i["name"] for i in select_sub(items, {"total": 10000})] == ["無洗米 10kg"]
+    assert len(select_sub(items, {"include": ["コシヒカリ"]})) == 2  # 半角カナも一致
+    assert len(select_sub(items, {"include": ["無洗米"], "exclude": ["10kg"]})) == 1
+    assert len(select_sub(items, {"min_total": 6000})) == 1

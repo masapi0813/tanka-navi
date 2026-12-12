@@ -25,7 +25,7 @@ h2 { font-size: 1.15rem; margin: 1.6em 0 .6em; padding-bottom: 4px; border-botto
 .updated { color: var(--muted); font-size: .85rem; }
 .hero p { font-size: 1.02rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+.card { display: block; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   padding: 16px; text-decoration: none; transition: border-color .15s; }
 .card:hover { border-color: var(--accent); }
 .card h2 { border: 0; margin: 0 0 4px; padding: 0; }
@@ -59,3 +59,12 @@ h2 { font-size: 1.15rem; margin: 1.6em 0 .6em; padding-bottom: 4px; border-botto
   .price { grid-column: 2 / -1; text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
   .btn { margin-top: 0; }
 }
+.summary { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.chip { font-size: .8rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  text-decoration: none; background: var(--card); }
+.chip:hover { border-color: var(--accent); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.method { font-size: .8rem; color: var(--muted); }
+.card h2 a { text-decoration: none; }
+.sublinks { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .8rem; }
