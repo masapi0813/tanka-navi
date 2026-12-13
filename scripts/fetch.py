@@ -46,7 +46,13 @@ def api_search(keyword: str, page: int, sort: str) -> list[dict]:
     if aff:
         params["affiliateId"] = aff
     url = ENDPOINT + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "tanka-navi/1.0"})
+    headers = {"User-Agent": "tanka-navi/1.0"}
+    # 2026年の仕様変更で、アプリに登録したサイトのURLを Referer で送る必要があるとされる
+    site = os.environ.get("SITE_URL", "").rstrip("/")
+    if site:
+        headers["Referer"] = site + "/"
+        headers["Origin"] = urllib.parse.urlsplit(site).scheme + "://" + urllib.parse.urlsplit(site).netloc
+    req = urllib.request.Request(url, headers=headers)
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
