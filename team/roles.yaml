@@ -57,7 +57,7 @@ roles:
     handoff: 隙間のある検索語と、競合がやっていない切り口
 
   - id: R03
-    name: 楽天イベント・セール情報収集
+    name: 販売先のイベント・セール情報収集
     original: 投稿収集
     stage: S1
     status: renamed

@@ -99,5 +99,12 @@ def parse_total(name: str, kind: str) -> float | None:
             return None
         return size
 
-    # 4) サイズ表記が複数あり掛け算もない（「選べる」など）→ 判断できないので不採用
+    # 4) 「15kg … 5kg 3袋」のように、総量と内訳が離れて書かれている場合。
+    #    サイズが2種類で、離れた個数が1つだけあり、小さいサイズ×個数＝大きいサイズなら総量とみなす
+    if len(sizes) == 2:
+        small, big = sorted(sizes)
+        counts = {int(m.group(1)) for m in _COUNT_RE.finditer(t)}
+        if len(counts) == 1 and abs(small * counts.pop() - big) < 1e-6:
+            return big
+    # 5) それ以外（「選べる」など）→ 判断できないので不採用
     return None

@@ -29,9 +29,11 @@ jobs:
       - name: テスト
         run: pip install pytest pyyaml && python -m pytest -q
 
-      - name: 楽天APIから商品を取得
+      - name: 販売先の公式APIから商品を取得
         if: github.event_name != 'push'
         env:
+          YAHOO_APP_ID: ${{ secrets.YAHOO_APP_ID }}
+          YAHOO_VC_AFFILIATE_ID: ${{ secrets.YAHOO_VC_AFFILIATE_ID }}
           RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}

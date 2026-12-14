@@ -10,7 +10,8 @@
 body { margin: 0; background: var(--bg); color: var(--fg);
   font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
   line-height: 1.7; }
-a { color: inherit; }
+/* クレジット表記（.credit）は規定どおり表示するため、色の上書きをしない */
+main a, header a, footer a { color: inherit; }
 main { max-width: 880px; margin: 0 auto; padding: 8px 16px 48px; }
 .site-header { max-width: 880px; margin: 0 auto; padding: 16px; display: flex; flex-wrap: wrap;
   align-items: baseline; gap: 4px 16px; }
@@ -68,3 +69,5 @@ h2 { font-size: 1.15rem; margin: 1.6em 0 .6em; padding-bottom: 4px; border-botto
 .method { font-size: .8rem; color: var(--muted); }
 .card h2 a { text-decoration: none; }
 .sublinks { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .8rem; }
+
+.credit { text-align: center; padding: 0 16px 32px; }

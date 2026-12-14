@@ -48,7 +48,7 @@ for (const vp of [{ name: "pc", width: 1280, height: 900 }, { name: "mobile", wi
     const info = await page.evaluate(() => ({
       title: document.title,
       pr: !!document.querySelector(".pr-note") && document.querySelector(".pr-note").textContent.includes("PR"),
-      credit: !!document.querySelector(".credit a"),
+      credit: !!document.querySelector(".credit a[href]"),
       overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
       internal: [...document.querySelectorAll("a[href]")]
         .map((a) => a.getAttribute("href")).filter((h) => !/^(https?:|mailto:|#)/.test(h)),
@@ -58,7 +58,7 @@ for (const vp of [{ name: "pc", width: 1280, height: 900 }, { name: "mobile", wi
     }));
     if (!info.title) problems.push(`${path}: title がありません`);
     if (!info.pr) problems.push(`${path}: PR表記がありません`);
-    if (!info.credit) problems.push(`${path}: 楽天のクレジット表記がありません`);
+    if (!info.credit) problems.push(`${path}: APIのクレジット表記がありません`);
     if (info.overflow) problems.push(`[${vp.name}] ${path}: 横にはみ出しています`);
     for (const x of info.external) {
       if (!x.rel.includes("sponsored")) problems.push(`${path}: 広告リンクに rel=sponsored がありません: ${x.href}`);

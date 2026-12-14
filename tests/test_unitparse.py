@@ -23,6 +23,7 @@ from unitparse import parse_total  # noqa: E402
         ("コーヒー豆 1kg (500g×2袋)", "weight", 1000),
         ("ホエイプロテイン 1,000g ココア味", "weight", 1000),
         ("プロテイン 3kg", "weight", 3000),
+        ("米 15kg 令和8年産 白米 15キロ 5kg 3袋 送料無料", "weight", 15000),  # 総量と内訳が離れている
     ],
 )
 def test_parse_ok(name, kind, expected):
@@ -36,6 +37,7 @@ def test_parse_ok(name, kind, expected):
         ("天然水 500ml 2L 選べる", "volume"),  # どちらか不明
         ("天然水 500ml 24本 2ケース", "volume"),  # 離れた本数が複数で曖昧
         ("お米 5kg", "volume"),  # 種類違い
+        ("米 10kg 5kg 3袋", "weight"),  # 内訳と総量が合わない
     ],
 )
 def test_parse_reject(name, kind):

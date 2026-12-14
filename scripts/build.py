@@ -13,7 +13,31 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site"
 JST = dt.timezone(dt.timedelta(hours=9))
 UNIT_LABEL = {"weight": ("kg", "1kgあたり"), "volume": ("L", "1Lあたり")}
-MIN_ITEMS_FOR_PAGE = 3  # これ未満のサブページは薄いページになるので出さない
+MIN_ITEMS_FOR_PAGE = 3
+# 販売先ごとの表記。クレジットは各社の規定のHTMLを改変せずに使う
+MARKETS = {
+    "yahoo": {
+        "name": "Yahoo!ショッピング",
+        "button": "Yahoo!ショッピングで見る",
+        "affiliate": "バリューコマースを通じたYahoo!ショッピングのアフィリエイト",
+        "cookie_note": "リンクをクリックすると、バリューコマース株式会社およびLINEヤフー株式会社によってCookieなどが使用され、購入の計測が行われることがあります。詳しくは各社のプライバシーポリシーをご確認ください。",
+        "api": "Yahoo!デベロッパーネットワークの公式API（商品検索）",
+        "credit": (
+            "<!-- Begin Yahoo! JAPAN Web Services Attribution Snippet -->\n"
+            '<span style="margin:15px 15px 15px 15px"><a href="https://developer.yahoo.co.jp/sitemap/">Webサービス by Yahoo! JAPAN</a></span>\n'
+            "<!-- End Yahoo! JAPAN Web Services Attribution Snippet -->"
+        ),
+    },
+    "rakuten": {
+        "name": "楽天市場",
+        "button": "楽天で見る",
+        "affiliate": "楽天アフィリエイト",
+        "cookie_note": "リンクをクリックすると、楽天グループ株式会社によってCookieなどが使用され、購入の計測が行われることがあります。詳しくは楽天グループ株式会社のプライバシーポリシーをご確認ください。",
+        "api": "楽天ウェブサービスの公式API",
+        "credit": '<a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener">Supported by Rakuten Developers</a>',
+    },
+}
+M = MARKETS["yahoo"]  # main() で設定に合わせて差し替える  # これ未満のサブページは薄いページになるので出さない
 
 e = html.escape
 
@@ -107,15 +131,15 @@ def layout(site: dict, title: str, body: str, path: str, description: str, jsonl
   <a class="logo" href="{rel or './'}">{e(site['name'])}</a>
   <span class="tagline">{e(site['tagline'])}</span>
 </header>
-<p class="pr-note">【PR】当サイトは楽天アフィリエイトを利用しており、リンク経由で商品が購入されると運営者に報酬が支払われます。</p>
+<p class="pr-note">【PR】当サイトは{M['affiliate']}を利用しており、リンク経由で商品が購入されると運営者に報酬が支払われます。</p>
 <main>
 {body}
 </main>
 <footer class="site-footer">
   <p>価格・在庫・ポイント倍率は更新時点のものです。購入前に必ず販売ページでご確認ください。</p>
   <p><a href="{rel}about/">運営者情報・免責事項</a> ／ <a href="{rel}privacy/">プライバシーポリシー</a></p>
-  <p class="credit"><a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener">Supported by Rakuten Developers</a></p>
 </footer>
+<div class="credit">{M['credit']}</div>
 </body>
 </html>
 """
@@ -143,7 +167,7 @@ def item_rows(items: list[dict], unit: str) -> str:
   <div class="price">
     <div class="unit"><strong>{it['unit_price']:,.0f}円</strong><span>/{u}</span></div>
     <div class="muted">{it['price']:,}円 ・ {fmt_total(it['total'], unit)}</div>
-    <a class="btn" href="{e(it['url'])}" target="_blank" rel="nofollow sponsored noopener">楽天で見る</a>
+    <a class="btn" href="{e(it['url'])}" target="_blank" rel="nofollow sponsored noopener">{M['button']}</a>
   </div>
 </li>"""
         )
@@ -206,6 +230,8 @@ def fmt_updated(iso: str | None) -> str | None:
 def main() -> None:
     config = load(ROOT / "config/categories.json", {})
     site = dict(config["site"])
+    global M
+    M = MARKETS[site.get("marketplace", "yahoo")]
     site["base_url"] = os.environ.get("SITE_URL", site.get("base_url", "")).rstrip("/")
     base = site["base_url"]
     history = load(ROOT / "data/history.json", {})
@@ -261,8 +287,8 @@ def main() -> None:
             hist = history.get(f"{cat['slug']}/{s['slug']}", {})
             title = f"{label}の{per}最安ランキング【毎日更新】｜{site['name']}"
             desc = (
-                f"楽天市場の{label}を{per}の価格で比較。本日の最安は{per}{sitems[0]['unit_price']:,.0f}円。"
-                f"送料込みの商品だけを単価の安い順に毎日自動更新しています。"
+                f"{M['name']}の{label}を{per}の価格で比較。本日の最安は{per}{sitems[0]['unit_price']:,.0f}円。"
+                f"送料無料の商品だけを単価の安い順に毎日自動更新しています。"
             )
             body = f"""
 <nav class="crumb"><a href="../../">トップ</a> › <a href="../">{e(cat['name'])}</a> › {e(s['name'])}</nav>
@@ -273,7 +299,7 @@ def main() -> None:
 <section><h2>{e(label)} 単価の安い順</h2><ol class="items">{item_rows(sitems, cat['unit'])}</ol></section>
 <section class="trend"><h2>{e(label)}の最安単価の推移</h2><p>{trend_sentence(hist, u)}</p>{sparkline(hist)}</section>
 <section class="guide"><h2>{e(cat['name'])}の選び方</h2><p>{e(cat['guide'])}</p></section>
-<p class="method">※ 送料込みの商品のみを対象に、商品名から容量を読み取って{per}の価格を計算しています。容量が読み取れない商品や「選べる」商品は除外しています。</p>
+<p class="method">※ 送料無料の商品のみを対象に、商品名から容量を読み取って{per}の価格を計算しています。容量が読み取れない商品や「選べる」商品は除外しています。</p>
 """
             jsonld = [
                 ld_breadcrumb([("トップ", "/"), (cat["name"], cat_path), (s["name"], path)], base),
@@ -292,14 +318,14 @@ def main() -> None:
 <h1>{e(cat['name'])}の{per}価格ランキング</h1>
 {updated_html}
 {summary_sentence(cat['name'], items, data.get('all_unit_prices', []), cat['unit'])}
-<p>楽天市場で販売中の{e(cat['name'])}を、<strong>送料込みの商品</strong>に絞って{per}の価格が安い順に並べています。</p>
+<p>{M['name']}で販売中の{e(cat['name'])}を、<strong>送料無料の商品</strong>に絞って{per}の価格が安い順に並べています。</p>
 {sub_nav(None)}
 <section><h2>ランキング</h2>{listing}</section>
 <section class="trend"><h2>最安単価の推移</h2><p>{trend_sentence(hist, u)}</p>{sparkline(hist)}</section>
 <section class="guide"><h2>{e(cat['name'])}の選び方</h2><p>{e(cat['guide'])}</p></section>
 <p class="method">※ 商品名から容量を自動で読み取って計算しているため、容量を判別できない商品や「選べる」タイプの商品は対象外です。</p>
 """
-        desc = f"楽天市場の{cat['name']}を{per}の価格で比較。送料込みの商品を単価の安い順に毎日自動更新。"
+        desc = f"{M['name']}の{cat['name']}を{per}の価格で比較。送料無料の商品を単価の安い順に毎日自動更新。"
         jsonld = [ld_breadcrumb([("トップ", "/"), (cat["name"], cat_path)], base)]
         if items:
             jsonld.append(ld_itemlist(items, base, cat_path))
@@ -323,7 +349,7 @@ def main() -> None:
 <section class="hero">
   <h1>{e(site['name'])}</h1>
   <p>同じ商品でも、容量やセット数が違うと本当に安いのはどれか分かりにくいもの。
-  {e(site['name'])}は楽天市場の商品を<strong>1kgあたり・1Lあたりの価格</strong>に換算し、送料込みの商品だけで毎日ランキングにしています。</p>
+  {e(site['name'])}は{M['name']}の商品を<strong>1kgあたり・1Lあたりの価格</strong>に換算し、送料無料の商品だけで毎日ランキングにしています。</p>
 </section>
 <div class="cards">{''.join(cards)}</div>
 """
@@ -335,16 +361,16 @@ def main() -> None:
             "運営者情報・免責事項",
             f"""<h1>運営者情報・免責事項</h1>
 <h2>このサイトについて</h2>
-<p>{e(site['name'])}は、楽天市場の商品を単価（1kgあたり・1Lあたり）で比較するサイトです。商品情報は楽天ウェブサービスの公式APIから取得し、毎日自動で更新しています。</p>
+<p>{e(site['name'])}は、{M['name']}の商品を単価（1kgあたり・1Lあたり）で比較するサイトです。商品情報は{M['api']}から取得し、毎日自動で更新しています。</p>
 <h2>広告について</h2>
-<p>当サイトは楽天アフィリエイトに参加しています。商品リンクから購入された場合、運営者が報酬を受け取ることがあります。ランキングの順位は単価の計算結果だけで決まり、報酬の額によって変わることはありません。</p>
+<p>当サイトは{M['affiliate']}に参加しています。商品リンクから購入された場合、運営者が報酬を受け取ることがあります。ランキングの順位は単価の計算結果だけで決まり、報酬の額によって変わることはありません。</p>
 <h2>免責事項</h2>
 <p>単価は商品名から容量を自動で読み取って計算しているため、誤りが含まれる可能性があります。価格・在庫・送料・ポイント倍率は更新時点の情報です。購入前に必ず販売ページで内容をご確認ください。当サイトの情報を利用したことで生じた損害について、運営者は責任を負いかねます。</p>""",
         ),
         "privacy": (
             "プライバシーポリシー",
-            """<h1>プライバシーポリシー</h1>
-<p>当サイトは楽天アフィリエイトを利用しています。リンクをクリックすると、楽天グループ株式会社によってCookieなどが使用され、購入の計測が行われることがあります。詳しくは楽天グループ株式会社のプライバシーポリシーをご確認ください。</p>
+            f"""<h1>プライバシーポリシー</h1>
+<p>当サイトは{M['affiliate']}を利用しています。{M['cookie_note']}</p>
 <p>当サイト自体は、お問い合わせなどで個人情報を収集していません。</p>""",
         ),
     }

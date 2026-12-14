@@ -8,9 +8,9 @@ CAT = {"unit": "weight", "ng_words": ["選べる"], "min_total": 2000, "max_tota
 
 
 def item(code, name, price, postage=0, reviews=0):
-    return {"itemCode": code, "itemName": name, "itemPrice": price, "postageFlag": postage,
-            "itemUrl": f"https://example.invalid/{code}", "reviewCount": reviews,
-            "reviewAverage": 4.5, "pointRate": 1, "shopName": "s", "mediumImageUrls": []}
+    return {"code": code, "name": name, "price": price, "free_shipping": postage == 0,
+            "url": f"https://example.invalid/{code}", "review_count": reviews,
+            "review_avg": 4.5, "point_rate": 1, "shop": "s", "image": ""}
 
 
 def test_ranking_filters_and_sorts():
@@ -41,3 +41,15 @@ def test_select_sub():
     assert len(select_sub(items, {"include": ["コシヒカリ"]})) == 2  # 半角カナも一致
     assert len(select_sub(items, {"include": ["無洗米"], "exclude": ["10kg"]})) == 1
     assert len(select_sub(items, {"min_total": 6000})) == 1
+
+
+def test_yahoo_normalize():
+    from providers import Yahoo
+    hit = {"name": "米 5kg", "code": "shop_1", "price": 3000, "url": "https://example.invalid/1",
+           "shipping": {"code": 2, "name": "送料無料"}, "review": {"rate": 4.2, "count": 10},
+           "image": {"medium": "https://example.invalid/m.jpg"}, "seller": {"name": "店"},
+           "point": {"lyLimitedBonusTimes": 2}}
+    n = Yahoo.normalize(hit)
+    assert n["free_shipping"] is True and n["price"] == 3000 and n["shop"] == "店" and n["point_rate"] == 2
+    hit["shipping"]["code"] = 3  # 条件付き送料無料は対象外
+    assert Yahoo.normalize(hit)["free_shipping"] is False

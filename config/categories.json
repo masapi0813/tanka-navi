@@ -1,9 +1,10 @@
 {
   "site": {
     "name": "単価ナビ",
-    "tagline": "楽天市場の食品・日用品を「1kgあたり」「1Lあたり」の価格で毎日比較",
+    "tagline": "Yahoo!ショッピングの食品・日用品を「1kgあたり」「1Lあたり」の価格で毎日比較",
     "base_url": "",
-    "google_site_verification": "NVkOPSEfptmM5i5sn8lkV26JwYdefnwv5EXisSyJ84A"
+    "google_site_verification": "NVkOPSEfptmM5i5sn8lkV26JwYdefnwv5EXisSyJ84A",
+    "marketplace": "yahoo"
   },
   "categories": [
     {
