@@ -53,3 +53,16 @@ def test_yahoo_normalize():
     assert n["free_shipping"] is True and n["price"] == 3000 and n["shop"] == "店" and n["point_rate"] == 2
     hit["shipping"]["code"] = 3  # 条件付き送料無料は対象外
     assert Yahoo.normalize(hit)["free_shipping"] is False
+
+
+def test_off_category_and_duplicates():
+    cat = {"unit": "weight", "ng_words": ["鳥"], "must_include": ["米"], "min_total": 2000, "max_total": 60000}
+    raw = [
+        item("a", "鳥の餌 砕米 20kg", 3000),       # NGワード
+        item("b", "強力粉 25kg", 6000),           # 必須の語（米）を含まない
+        item("c", "米 10kg", 5000, reviews=3),
+        item("d", "米 10kg 送料無料", 5000, reviews=9),  # 同じ店・価格・容量の重複
+    ]
+    ranked, stats = build_ranking(cat, raw)
+    assert [r["code"] for r in ranked] == ["d"]
+    assert stats["ng"] == 1 and stats["off_category"] == 1 and stats["duplicates"] == 1

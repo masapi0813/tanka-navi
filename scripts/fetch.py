@@ -31,8 +31,13 @@ def build_ranking(cat: dict, items: list[dict]) -> tuple[list[dict], dict]:
             continue
         seen.add(code)
         name = it.get("name", "")
-        if any(w in name for w in cat["ng_words"]):
+        norm = normalize(name)
+        if any(normalize(w) in norm for w in cat["ng_words"]):
             stats["ng"] += 1
+            continue
+        # カテゴリ外の商品（例：お米の検索に出てくる鳥の餌）を除くため、必須の語を含むものだけにする
+        if cat.get("must_include") and not any(normalize(w) in norm for w in cat["must_include"]):
+            stats["off_category"] = stats.get("off_category", 0) + 1
             continue
         # 送料無料でない商品は、実際の単価が分からないので除外
         if not it.get("free_shipping"):
@@ -67,7 +72,15 @@ def build_ranking(cat: dict, items: list[dict]) -> tuple[list[dict], dict]:
             }
         )
     ranked.sort(key=lambda x: (x["unit_price"], -x["review_count"]))
-    return ranked, stats
+    # 同じ店・同じ価格・同じ容量の重複出品は、レビューの多い1件だけ残す
+    best: dict[tuple, dict] = {}
+    for x in ranked:
+        key = (x["shop"], x["price"], x["total"])
+        if key not in best or x["review_count"] > best[key]["review_count"]:
+            best[key] = x
+    deduped = [x for x in ranked if best[(x["shop"], x["price"], x["total"])] is x]
+    stats["duplicates"] = len(ranked) - len(deduped)
+    return deduped, stats
 
 
 def select_sub(items: list[dict], sub: dict) -> list[dict]:

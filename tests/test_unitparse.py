@@ -24,6 +24,11 @@ from unitparse import parse_total  # noqa: E402
         ("ホエイプロテイン 1,000g ココア味", "weight", 1000),
         ("プロテイン 3kg", "weight", 3000),
         ("米 15kg 令和8年産 白米 15キロ 5kg 3袋 送料無料", "weight", 15000),  # 総量と内訳が離れている
+        ("強炭酸水 48本 炭酸水 500ml 24本入×2ケース 48本入", "volume", 24000),  # 48 = 24×2
+        ("天然水 2Lペットボトル×6本(1ケース)", "volume", 12000),
+        ("日田天領水 ２Ｌ ペットボトル １ケース（１０本）", "volume", 20000),
+        ("天然水 2L 12本 国産 6本 2箱", "volume", 24000),
+        ("サントリー 天然水 2L 2000ml ペットボトル 9本 1ケース", "volume", 18000),
     ],
 )
 def test_parse_ok(name, kind, expected):
@@ -38,6 +43,8 @@ def test_parse_ok(name, kind, expected):
         ("天然水 500ml 24本 2ケース", "volume"),  # 離れた本数が複数で曖昧
         ("お米 5kg", "volume"),  # 種類違い
         ("米 10kg 5kg 3袋", "weight"),  # 内訳と総量が合わない
+        ("富士ミネラルウォーター 2L／6本入 ★10個パック", "volume"),  # 6本と10個の関係が不明
+        ("アクアミルム 2Lペットボトル×6本入×(2ケース)", "volume"),  # 書き方が特殊で確実に読めない
     ],
 )
 def test_parse_reject(name, kind):

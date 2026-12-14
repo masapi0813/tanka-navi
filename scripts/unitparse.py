@@ -44,6 +44,23 @@ def _to_base(num: str, unit: str) -> tuple[str, float]:
     return kind, float(num) * factor
 
 
+def _resolve_counts(counts: set[int]) -> int | None:
+    """商品名に出てくる個数が矛盾しないときだけ、総個数を返す。
+    例: {48, 24, 2}（48本 = 24本×2ケース）→ 48、{10, 1}（1ケース10本）→ 10、{6, 10} → 判断できない"""
+    c = set(counts)
+    if len(c) > 1:
+        c.discard(1)  # 「1ケース」「1袋」は数に影響しない
+    if len(c) == 1:
+        return c.pop()
+    top = max(c)
+    rest = sorted(c - {top})
+    for i, a in enumerate(rest):
+        for b in rest[i + 1:]:
+            if a * b == top:
+                return top
+    return None
+
+
 def parse_total(name: str, kind: str) -> float | None:
     """商品名から総量を返す（weight→g, volume→ml）。読み取れなければ None。"""
     t = normalize(name)
@@ -91,13 +108,12 @@ def parse_total(name: str, kind: str) -> float | None:
         # 3) 離れた位置の「24本入」などを1つだけ見つけたら掛ける
         counts = {int(m.group(1)) for m in _COUNT_RE.finditer(t)}
         counts.discard(0)
-        if len(counts) == 1:
-            n = counts.pop()
-            if 1 < n <= 200:
-                return round(size * n, 3)
-        if len(counts) > 1:
+        if not counts:
+            return size
+        n = _resolve_counts(counts)
+        if n is None:
             return None
-        return size
+        return round(size * n, 3) if n <= 200 else None
 
     # 4) 「15kg … 5kg 3袋」のように、総量と内訳が離れて書かれている場合。
     #    サイズが2種類で、離れた個数が1つだけあり、小さいサイズ×個数＝大きいサイズなら総量とみなす
