@@ -399,7 +399,8 @@
       "must_include": [
         "プロテイン",
         "protein"
-      ]
+      ],
+      "outlier_ratio": 0
     }
   ]
 }

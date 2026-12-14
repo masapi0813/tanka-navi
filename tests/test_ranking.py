@@ -71,7 +71,15 @@ def test_off_category_and_duplicates():
 def test_outlier_is_excluded():
     cat = {"unit": "weight", "ng_words": [], "min_total": 1000, "max_total": 60000}
     raw = [item(str(i), f"米 5kg 銘柄{i}", 2500 + i * 10) for i in range(12)]  # 約500円/kg
-    raw.append(item("x", "米 10kg 読み間違い", 1000))  # 100円/kg（中央値の3割未満）
+    raw.append(item("x", "米 10kg 読み間違い", 800))  # 80円/kg（中央値の2割未満）
     ranked, stats = build_ranking(cat, raw)
     assert "x" not in [r["code"] for r in ranked]
     assert stats["outliers"] == 1
+
+
+def test_outlier_check_can_be_disabled():
+    cat = {"unit": "weight", "ng_words": [], "min_total": 1000, "max_total": 60000, "outlier_ratio": 0}
+    raw = [item(str(i), f"米 5kg 銘柄{i}", 2500 + i * 10) for i in range(12)]
+    raw.append(item("x", "米 10kg", 800))
+    ranked, _ = build_ranking(cat, raw)
+    assert ranked[0]["code"] == "x"

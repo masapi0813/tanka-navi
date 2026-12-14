@@ -19,7 +19,7 @@ from unitparse import normalize, parse_total
 ROOT = Path(__file__).resolve().parents[1]
 JST = dt.timezone(dt.timedelta(hours=9))
 RANK_SIZE = 30
-OUTLIER_RATIO = 0.3
+OUTLIER_RATIO = 0.2  # カテゴリごとに config の outlier_ratio で変更できる（0で無効）
 
 
 def build_ranking(cat: dict, items: list[dict]) -> tuple[list[dict], dict]:
@@ -82,14 +82,15 @@ def build_ranking(cat: dict, items: list[dict]) -> tuple[list[dict], dict]:
             best[key] = x
     deduped = [x for x in ranked if best[(x["shop"], x["price"], x["total"])] is x]
     stats["duplicates"] = len(ranked) - len(deduped)
-    # 中央値の3割未満の単価は容量の読み間違いの可能性が高いので、載せずに記録だけ残す
-    if len(deduped) >= 10:
+    # 中央値の2割未満の単価は容量の読み間違いの可能性が高いので、載せずに記録だけ残す
+    ratio = cat.get("outlier_ratio", OUTLIER_RATIO)
+    if ratio and len(deduped) >= 10:
         med = statistics.median(x["unit_price"] for x in deduped)
-        outliers = [x for x in deduped if x["unit_price"] < med * OUTLIER_RATIO]
+        outliers = [x for x in deduped if x["unit_price"] < med * ratio]
         if outliers:
             stats["outliers"] = len(outliers)
             stats["outlier_samples"] = [f'{x["unit_price"]:.0f}円 {x["name"][:100]}' for x in outliers[:10]]
-            deduped = [x for x in deduped if x["unit_price"] >= med * OUTLIER_RATIO]
+            deduped = [x for x in deduped if x["unit_price"] >= med * ratio]
     return deduped, stats
 
 
