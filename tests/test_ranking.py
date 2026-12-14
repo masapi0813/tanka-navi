@@ -66,3 +66,12 @@ def test_off_category_and_duplicates():
     ranked, stats = build_ranking(cat, raw)
     assert [r["code"] for r in ranked] == ["d"]
     assert stats["ng"] == 1 and stats["off_category"] == 1 and stats["duplicates"] == 1
+
+
+def test_outlier_is_excluded():
+    cat = {"unit": "weight", "ng_words": [], "min_total": 1000, "max_total": 60000}
+    raw = [item(str(i), f"米 5kg 銘柄{i}", 2500 + i * 10) for i in range(12)]  # 約500円/kg
+    raw.append(item("x", "米 10kg 読み間違い", 1000))  # 100円/kg（中央値の3割未満）
+    ranked, stats = build_ranking(cat, raw)
+    assert "x" not in [r["code"] for r in ranked]
+    assert stats["outliers"] == 1

@@ -36,6 +36,11 @@ def normalize(text: str) -> str:
     t = unicodedata.normalize("NFKC", text).lower()
     t = t.replace("✕", "×").replace("✖", "×").replace("ｘ", "x")
     t = t.replace(",", "")
+    # 「1・5kg」のように「・」を小数点として使う書き方
+    t = re.sub(r"(\d)・(\d)", r"\1.\2", t)
+    # 「お一人様2袋限り」「3個まで」などの購入制限は数量ではないので消す
+    t = re.sub(r"(お一人様|おひとり様|お1人様|1人|一人)\s*\d+\s*\S{0,3}?\s*(限り|まで)", " ", t)
+    t = re.sub(r"\d+\s*(個|点|袋|本|セット|ケース)\s*(限り|まで)", " ", t)
     return t
 
 

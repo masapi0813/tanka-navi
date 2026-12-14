@@ -29,6 +29,8 @@ from unitparse import parse_total  # noqa: E402
         ("日田天領水 ２Ｌ ペットボトル １ケース（１０本）", "volume", 20000),
         ("天然水 2L 12本 国産 6本 2箱", "volume", 24000),
         ("サントリー 天然水 2L 2000ml ペットボトル 9本 1ケース", "volume", 18000),
+        ("『お一人様2袋限り』 バリラ No.5 5kg 業務用 パスタ", "weight", 5000),  # 購入制限は数量ではない
+        ("マンデリンコーヒー１・５ｋｇ 特別焙煎", "weight", 1500),  # 「・」が小数点
     ],
 )
 def test_parse_ok(name, kind, expected):
