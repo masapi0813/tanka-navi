@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-15T06:26:09.552427+09:00",
+ "updated": "2026-12-16T06:30:52.636657+09:00",
  "marketplace": "Yahoo!ショッピング",
- "pool_size": 230,
+ "pool_size": 231,
  "items": [
   {
    "code": "kilat_s01558",
@@ -27,7 +27,7 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/alude_s01558",
    "review_avg": 4.43,
    "review_count": 7,
-   "point_rate": 3
+   "point_rate": 1
   },
   {
    "code": "kilat_s06618",
@@ -53,7 +53,7 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/alude_s06618",
    "review_avg": 4.75,
    "review_count": 4,
-   "point_rate": 3
+   "point_rate": 1
   },
   {
    "code": "kilat_s01296",
@@ -131,7 +131,7 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/alude_s01195",
    "review_avg": 4.69,
    "review_count": 13,
-   "point_rate": 3
+   "point_rate": 1
   },
   {
    "code": "officetrust_s01195",
@@ -183,7 +183,7 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/alude_s06627",
    "review_avg": 0.0,
    "review_count": 0,
-   "point_rate": 3
+   "point_rate": 1
   },
   {
    "code": "healthymarket_h-067",
@@ -316,19 +316,6 @@
    "point_rate": 1
   },
   {
-   "code": "akagi-kanmen_30056",
-   "name": "赤城食品 洋食屋さんのトップスパゲッティ 900g×15入",
-   "shop": "赤城食品Yahoo!店",
-   "price": 5022,
-   "total": 13500.0,
-   "unit_price": 372.0,
-   "url": "https://store.shopping.yahoo.co.jp/akagi-kanmen/30056.html",
-   "image": "https://item-shopping.c.yimg.jp/i/g/akagi-kanmen_30056",
-   "review_avg": 5.0,
-   "review_count": 4,
-   "point_rate": 1
-  },
-  {
    "code": "healthymarket_h-390",
    "name": "パスタ スパゲッティ10kg (400g×25袋) 1.7mm VIVOLA 麺 まとめ買い スパゲティ トルコ産",
    "shop": "Healthy Market Yahoo!店",
@@ -352,7 +339,7 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/alude_sy4841",
    "review_avg": 0.0,
    "review_count": 2,
-   "point_rate": 3
+   "point_rate": 1
   },
   {
    "code": "kilat_sy4841",
@@ -392,6 +379,19 @@
    "review_avg": 4.5,
    "review_count": 10,
    "point_rate": 1
+  },
+  {
+   "code": "soukai_79940",
+   "name": "バリラ スパゲッティ No.5 (1.85mm)(正規輸入品) ( 5kg×3袋セット )/ バリラ(Barilla)",
+   "shop": "爽快ドラッグ",
+   "price": 6038,
+   "total": 15000.0,
+   "unit_price": 402.5,
+   "url": "https://store.shopping.yahoo.co.jp/soukai/79940.html",
+   "image": "https://item-shopping.c.yimg.jp/i/g/soukai_79940",
+   "review_avg": 4.9,
+   "review_count": 30,
+   "point_rate": 1
   }
  ],
  "all_unit_prices": [
@@ -419,7 +419,6 @@
   365.3,
   365.3,
   370.0,
-  372.0,
   389.0,
   396.0,
   396.0,
@@ -434,7 +433,6 @@
   437.5,
   438.0,
   444.9,
-  452.2,
   454.2,
   454.2,
   458.2,
@@ -458,7 +456,6 @@
   500.9,
   501.4,
   501.4,
-  518.4,
   522.0,
   537.4,
   537.4,
@@ -484,15 +481,14 @@
   666.7,
   671.3,
   684.0,
-  689.4,
   692.2,
   696.0,
   696.0,
   696.0,
   700.8,
-  719.3,
   728.3,
   732.0,
+  736.0,
   741.6,
   741.6,
   756.0,
@@ -516,7 +512,6 @@
   828.0,
   831.7,
   832.0,
-  832.4,
   833.3,
   833.3,
   838.7,
@@ -527,6 +522,7 @@
   855.0,
   855.0,
   856.5,
+  857.8,
   859.4,
   864.0,
   864.0,
@@ -535,7 +531,6 @@
   874.8,
   874.8,
   876.8,
-  883.0,
   886.8,
   891.0,
   913.3,
@@ -544,13 +539,14 @@
   924.2,
   935.7,
   939.2,
-  941.0,
   945.2,
   945.2,
   950.3,
+  950.4,
   960.0,
   970.7,
   977.5,
+  978.0,
   995.1,
   995.5,
   1000.0,
@@ -588,13 +584,16 @@
   1332.0,
   1332.5,
   1388.9,
+  1413.3,
   1419.7,
   1419.8,
   1424.4,
   1450.0,
   1463.3,
+  1499.0,
   1533.3,
   1604.2,
+  1604.8,
   1604.8,
   1644.0,
   1666.0,
@@ -602,19 +601,21 @@
   1940.4,
   1960.0,
   2066.7,
+  2156.0,
   2205.2,
   2272.0,
   2280.0,
+  2284.7,
   2340.0,
   2376.0,
   2400.0,
   2440.0,
   2454.7,
   2593.3,
-  2660.0,
   2740.0,
   2750.0,
   2780.0,
+  2800.0,
   2820.0,
   2828.8,
   2880.0,
@@ -652,7 +653,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/alude_s01558",
     "review_avg": 4.43,
     "review_count": 7,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "kilat_s06618",
@@ -678,7 +679,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/alude_s06618",
     "review_avg": 4.75,
     "review_count": 4,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "kilat_s01296",
@@ -730,7 +731,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/alude_s06627",
     "review_avg": 0.0,
     "review_count": 0,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "alude_sy4841",
@@ -743,7 +744,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/alude_sy4841",
     "review_avg": 0.0,
     "review_count": 2,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "kilat_sy4841",
@@ -782,7 +783,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/misonoya_a442-5",
     "review_avg": 0.0,
     "review_count": 0,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "likaman_928899-48",
@@ -795,7 +796,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/likaman_928899-48",
     "review_avg": 0.0,
     "review_count": 0,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "cellar_928899-48",
@@ -821,7 +822,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/misonoya_a653-1",
     "review_avg": 5.0,
     "review_count": 5,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "nozomi-market_a653-1",
@@ -834,7 +835,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/nozomi-market_a653-1",
     "review_avg": 0.0,
     "review_count": 0,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "likaman_928899-24",
@@ -847,7 +848,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/likaman_928899-24",
     "review_avg": 0.0,
     "review_count": 2,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "cellar_928899-24",
@@ -928,32 +929,6 @@
     "point_rate": 1
    },
    {
-    "code": "kaminoshimaus_wss-18tivoyz9t12",
-    "name": "マルレ スパゲッティ(1.6mm) 800g*4袋",
-    "shop": "上之島屋 US Imports",
-    "price": 2206,
-    "total": 3200.0,
-    "unit_price": 689.4,
-    "url": "https://store.shopping.yahoo.co.jp/kaminoshimaus/wss-18tivoyz9t12.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/kaminoshimaus_wss-18tivoyz9t12",
-    "review_avg": 0.0,
-    "review_count": 0,
-    "point_rate": 1
-   },
-   {
-    "code": "sgline_volcano-cento-500g-12",
-    "name": "ボルカノ ボルカノチェント 1.6mm 500g パスタ 家庭用 スパゲッティ 乾麺 デュラムセモリナ セモリナ粉 国産 イタリアン 常温保存 12個",
-    "shop": "SG Line ヤフー店",
-    "price": 4316,
-    "total": 6000.0,
-    "unit_price": 719.3,
-    "url": "https://store.shopping.yahoo.co.jp/sgline/volcano-cento-500g-12.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/sgline_volcano-cento-500g-12",
-    "review_avg": 0.0,
-    "review_count": 0,
-    "point_rate": 1
-   },
-   {
     "code": "tabemon-dikara_2347",
     "name": "有機全粒粉 スパゲティ 500g×12袋 1.6mm アルチェネロ 有機JAS EU有機認定 オーガニック パスタ 有機パスタ 有機小麦",
     "shop": "食べもんぢから.Yahoo!店",
@@ -1016,6 +991,32 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/kitchen-garden_10012806",
     "review_avg": 4.67,
     "review_count": 15,
+    "point_rate": 1
+   },
+   {
+    "code": "soukaidrink_594926",
+    "name": "アルチェネロ 有機全粒粉スパゲッティ 1.6mm ( 500g×12セット )/ アルチェネロ",
+    "shop": "爽快ドリンク専門店",
+    "price": 4752,
+    "total": 6000.0,
+    "unit_price": 792.0,
+    "url": "https://store.shopping.yahoo.co.jp/soukaidrink/594926.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/soukaidrink_594926",
+    "review_avg": 0.0,
+    "review_count": 0,
+    "point_rate": 1
+   },
+   {
+    "code": "petkan_7049276",
+    "name": "【並行輸入品】 パスタ 3kg パスタ麺 スパゲッティ 1.6ｍｍ ディチェコ イタリア デュラムセモリナ粉 太さ1.6ｍｍ No.11 スパゲッティーニ  (D)",
+    "shop": "メガストア Yahoo!店",
+    "price": 2380,
+    "total": 3000.0,
+    "unit_price": 793.3,
+    "url": "https://store.shopping.yahoo.co.jp/petkan/7049276.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/petkan_7049276",
+    "review_avg": 0.0,
+    "review_count": 2,
     "point_rate": 1
    }
   ],
@@ -1517,19 +1518,6 @@
     "point_rate": 1
    },
    {
-    "code": "akagi-kanmen_30034",
-    "name": "赤城食品 CRAスパゲッティロング1.7mm 4kg×4入",
-    "shop": "赤城食品Yahoo!店",
-    "price": 7236,
-    "total": 16000.0,
-    "unit_price": 452.2,
-    "url": "https://store.shopping.yahoo.co.jp/akagi-kanmen/30034.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/akagi-kanmen_30034",
-    "review_avg": 0.0,
-    "review_count": 1,
-    "point_rate": 1
-   },
-   {
     "code": "09shop_a100-4977237110573",
     "name": "ボルカノ パスタファミリー 1.7mm 300g×40個 日本製麻株式会社",
     "shop": "オーナインショップ ヤフー店",
@@ -1553,7 +1541,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/misonoya_a699-2",
     "review_avg": 5.0,
     "review_count": 3,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "healthymarket_h-399",
@@ -1577,19 +1565,6 @@
     "unit_price": 500.9,
     "url": "https://store.shopping.yahoo.co.jp/gyu-kokodake/selva-pasta-5-2.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/gyu-kokodake_selva-pasta-5-2",
-    "review_avg": 0.0,
-    "review_count": 0,
-    "point_rate": 1
-   },
-   {
-    "code": "akagi-kanmen_30032",
-    "name": "赤城食品 OROスパゲッティ1.7mm 1kg×15入",
-    "shop": "赤城食品Yahoo!店",
-    "price": 7776,
-    "total": 15000.0,
-    "unit_price": 518.4,
-    "url": "https://store.shopping.yahoo.co.jp/akagi-kanmen/30032.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/akagi-kanmen_30032",
     "review_avg": 0.0,
     "review_count": 0,
     "point_rate": 1
@@ -1644,7 +1619,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/misonoya_a756-1-2",
     "review_avg": 0.0,
     "review_count": 0,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "misonoya_b371-155",
@@ -1657,7 +1632,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/misonoya_b371-155",
     "review_avg": 0.0,
     "review_count": 0,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "kichibei-0318_kitibeihpvc-tt1-j88",
@@ -1725,19 +1700,6 @@
     "point_rate": 1
    },
    {
-    "code": "worldglobal2_20260322221625-02055",
-    "name": "REGALO(レガーロ) スパゲッティ 1.7mm 5kg",
-    "shop": "木村流通",
-    "price": 4162,
-    "total": 5000.0,
-    "unit_price": 832.4,
-    "url": "https://store.shopping.yahoo.co.jp/worldglobal2/20260322221625-02055.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/worldglobal2_20260322221625-02055",
-    "review_avg": 0.0,
-    "review_count": 0,
-    "point_rate": 1
-   },
-   {
     "code": "kawazuya_pasta-passe400-3",
     "name": "スパゲッティ 1.7mm 400g×3袋セット 計1,200g パスタ 麺 パッセジャータ passeggiata デュラム小麦  まとめ買い 大量 乾麺 麺類 ナポリタン",
     "shop": "蛙屋本舗 かわずやほんぽ",
@@ -1774,7 +1736,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/misonoya_b371-134",
     "review_avg": 0.0,
     "review_count": 0,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "takaomarket_md10941",
@@ -1790,6 +1752,19 @@
     "point_rate": 1
    },
    {
+    "code": "worldglobal2_20260322221625-02055",
+    "name": "REGALO(レガーロ) スパゲッティ 1.7mm 5kg",
+    "shop": "木村流通",
+    "price": 4289,
+    "total": 5000.0,
+    "unit_price": 857.8,
+    "url": "https://store.shopping.yahoo.co.jp/worldglobal2/20260322221625-02055.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/worldglobal2_20260322221625-02055",
+    "review_avg": 0.0,
+    "review_count": 0,
+    "point_rate": 1
+   },
+   {
     "code": "life-select-easyshop_ls1a94ce3f6c",
     "name": "REGALO(レガーロ) スパゲッティ 1.7mm 5kg",
     "shop": "Life select",
@@ -1798,6 +1773,32 @@
     "unit_price": 859.4,
     "url": "https://store.shopping.yahoo.co.jp/life-select-easyshop/ls1a94ce3f6c.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/life-select-easyshop_ls1a94ce3f6c",
+    "review_avg": 0.0,
+    "review_count": 0,
+    "point_rate": 1
+   },
+   {
+    "code": "tamari-do_li07ec5055dd",
+    "name": "REGALO(レガーロ) スパゲッティ 1.7mm 5kg",
+    "shop": "たまり堂",
+    "price": 4343,
+    "total": 5000.0,
+    "unit_price": 868.6,
+    "url": "https://store.shopping.yahoo.co.jp/tamari-do/li07ec5055dd.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/tamari-do_li07ec5055dd",
+    "review_avg": 0.0,
+    "review_count": 0,
+    "point_rate": 1
+   },
+   {
+    "code": "goodlifemedia_tge8e548a592",
+    "name": "REGALO(レガーロ) スパゲッティ 1.7mm 5kg",
+    "shop": "グッドライフメディアセンター本店",
+    "price": 4384,
+    "total": 5000.0,
+    "unit_price": 876.8,
+    "url": "https://store.shopping.yahoo.co.jp/goodlifemedia/tge8e548a592.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/goodlifemedia_tge8e548a592",
     "review_avg": 0.0,
     "review_count": 0,
     "point_rate": 1
@@ -1815,7 +1816,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/alude_sy4841",
     "review_avg": 0.0,
     "review_count": 2,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "kilat_sy4841",
@@ -1854,7 +1855,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/alude_sh1802",
     "review_avg": 4.0,
     "review_count": 4,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "petkan_9430302",
@@ -2153,7 +2154,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/alude_sy4713",
     "review_avg": 4.75,
     "review_count": 4,
-    "point_rate": 3
+    "point_rate": 1
    },
    {
     "code": "officetrust_sy4713",
@@ -2182,16 +2183,16 @@
     "point_rate": 1
    },
    {
-    "code": "tsutsu-uraura_monte-lm15-5000",
-    "name": "ラ・モリサーナ スパゲッティ 1.7mm (No.15) 5kg [モンテ物産]",
-    "shop": "にっぽん津々浦々",
-    "price": 3708,
+    "code": "matsushimakakiya-ya_muru-syokuyou5k",
+    "name": "食用ムール貝 生出荷 5kg 加熱調理用 訳あり 宮城県産 松島牡蠣屋 ムラサキイガイ 出汁 パスタ お歳暮 ブラックフライデー",
+    "shop": "松島牡蠣屋-Yahoo!店",
+    "price": 3680,
     "total": 5000.0,
-    "unit_price": 741.6,
-    "url": "https://store.shopping.yahoo.co.jp/tsutsu-uraura/monte-lm15-5000.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/tsutsu-uraura_monte-lm15-5000",
-    "review_avg": 0.0,
-    "review_count": 0,
+    "unit_price": 736.0,
+    "url": "https://store.shopping.yahoo.co.jp/matsushimakakiya-ya/muru-syokuyou5k.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/matsushimakakiya-ya_muru-syokuyou5k",
+    "review_avg": 3.36,
+    "review_count": 11,
     "point_rate": 1
    }
   ]
