@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T06:30:52.636657+09:00",
+ "updated": "2026-12-17T05:56:31.079497+09:00",
  "marketplace": "Yahoo!ショッピング",
  "pool_size": 135,
  "items": [
@@ -53,6 +53,19 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/cafe_9217",
    "review_avg": 4.34,
    "review_count": 179,
+   "point_rate": 1
+  },
+  {
+   "code": "rd-lohaco_p001194",
+   "name": "コーヒー粉 オリジナルブレンド コク深め 1セット（1kg×4袋） 大容量 4kg オリジナル",
+   "shop": "LOHACO by アスクル",
+   "price": 9936,
+   "total": 4000.0,
+   "unit_price": 2484.0,
+   "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/p001194/",
+   "image": "https://item-shopping.c.yimg.jp/i/g/rd-lohaco_p001194",
+   "review_avg": 4.6,
+   "review_count": 42,
    "point_rate": 1
   },
   {
@@ -170,7 +183,7 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/gourmetcoffee_2619-03a",
    "review_avg": 4.54,
    "review_count": 16410,
-   "point_rate": 2
+   "point_rate": 1
   },
   {
    "code": "kameyamastore_cos-572378",
@@ -238,19 +251,6 @@
    "point_rate": 1
   },
   {
-   "code": "liquor-boss2_30937bc5",
-   "name": "送料無料 藤田珈琲 オリジナルブレンドコーヒー 深煎り 500g×5袋 コーヒー 珈琲 粉末 粉 ドリップ",
-   "shop": "リカーBOSS 2号店",
-   "price": 6998,
-   "total": 2500.0,
-   "unit_price": 2799.2,
-   "url": "https://store.shopping.yahoo.co.jp/liquor-boss2/30937bc5.html",
-   "image": "https://item-shopping.c.yimg.jp/i/g/liquor-boss2_30937bc5",
-   "review_avg": 0.0,
-   "review_count": 0,
-   "point_rate": 1
-  },
-  {
    "code": "g--shop_b0h74mh3j7",
    "name": "【GURAMU珈琲工房】コーヒー豆 粉 （2kg (500g×4袋) トラディショナルブレンド）中細挽き 珈琲豆 大容量 業務用",
    "shop": "G-ショップ",
@@ -274,6 +274,19 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/dripcoffee_rcas-500-4",
    "review_avg": 4.46,
    "review_count": 402,
+   "point_rate": 1
+  },
+  {
+   "code": "liquor-boss2_30937bc5",
+   "name": "送料無料 藤田珈琲 オリジナルブレンドコーヒー 深煎り 500g×5袋 コーヒー 珈琲 粉末 粉 ドリップ",
+   "shop": "リカーBOSS 2号店",
+   "price": 7138,
+   "total": 2500.0,
+   "unit_price": 2855.2,
+   "url": "https://store.shopping.yahoo.co.jp/liquor-boss2/30937bc5.html",
+   "image": "https://item-shopping.c.yimg.jp/i/g/liquor-boss2_30937bc5",
+   "review_avg": 0.0,
+   "review_count": 0,
    "point_rate": 1
   },
   {
@@ -379,25 +392,13 @@
    "review_avg": 4.28,
    "review_count": 76,
    "point_rate": 1
-  },
-  {
-   "code": "rd-lohaco_re22061",
-   "name": "（セール）【コーヒー粉】UCC 職人の珈琲 深いコクのスペシャルブレンド SAP 280g 1セット（×6袋）",
-   "shop": "LOHACO by アスクル",
-   "price": 5133,
-   "total": 1680.0,
-   "unit_price": 3055.4,
-   "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/re22061/",
-   "image": "https://item-shopping.c.yimg.jp/i/g/rd-lohaco_re22061",
-   "review_avg": 0.0,
-   "review_count": 1,
-   "point_rate": 1
   }
  ],
  "all_unit_prices": [
   1990.0,
   2333.0,
   2399.6,
+  2484.0,
   2484.0,
   2489.0,
   2490.0,
@@ -413,9 +414,9 @@
   2766.7,
   2786.7,
   2799.2,
-  2799.2,
   2800.0,
   2850.0,
+  2855.2,
   2866.7,
   2890.0,
   2895.0,
@@ -488,6 +489,7 @@
   5010.0,
   5070.0,
   5135.9,
+  5184.0,
   5290.0,
   5311.0,
   5332.7,
@@ -502,10 +504,10 @@
   5832.5,
   5920.0,
   5986.7,
-  5986.7,
   6027.7,
   6027.7,
   6084.5,
+  6120.0,
   6153.8,
   6230.0,
   6272.5,
@@ -520,14 +522,12 @@
   7257.0,
   7320.0,
   7350.0,
-  7406.0,
   7465.6,
   7990.0,
   8113.3,
   8470.0,
   8640.0,
   10566.0,
-  11012.0,
   12030.0,
   12956.0
  ],
@@ -570,7 +570,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/gourmetcoffee_2619-03a",
     "review_avg": 4.54,
     "review_count": 16410,
-    "point_rate": 2
+    "point_rate": 1
    },
    {
     "code": "gourmetcoffee_0501-20",
@@ -634,7 +634,7 @@
     "url": "https://store.shopping.yahoo.co.jp/soukaidrink/4969625210828.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/soukaidrink_4969625210828",
     "review_avg": 0.0,
-    "review_count": 1,
+    "review_count": 2,
     "point_rate": 1
    },
    {
@@ -724,8 +724,8 @@
     "unit_price": 3708.3,
     "url": "https://store.shopping.yahoo.co.jp/baisen-coffee/4-1200-300.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/baisen-coffee_4-1200-300",
-    "review_avg": 4.63,
-    "review_count": 19,
+    "review_avg": 4.65,
+    "review_count": 20,
     "point_rate": 1
    },
    {
@@ -978,6 +978,19 @@
     "point_rate": 1
    },
    {
+    "code": "rd-lohaco_p001194",
+    "name": "コーヒー粉 オリジナルブレンド コク深め 1セット（1kg×4袋） 大容量 4kg オリジナル",
+    "shop": "LOHACO by アスクル",
+    "price": 9936,
+    "total": 4000.0,
+    "unit_price": 2484.0,
+    "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/p001194/",
+    "image": "https://item-shopping.c.yimg.jp/i/g/rd-lohaco_p001194",
+    "review_avg": 4.6,
+    "review_count": 42,
+    "point_rate": 1
+   },
+   {
     "code": "cafe_8085",
     "name": "コーヒー コーヒー豆 粉 コクのあるブレンド2kg福袋セット (500g×4袋）コーヒー通販カフェ工房",
     "shop": "カフェ工房Yahoo!店",
@@ -1121,19 +1134,6 @@
     "point_rate": 1
    },
    {
-    "code": "liquor-boss2_30937bc5",
-    "name": "送料無料 藤田珈琲 オリジナルブレンドコーヒー 深煎り 500g×5袋 コーヒー 珈琲 粉末 粉 ドリップ",
-    "shop": "リカーBOSS 2号店",
-    "price": 6998,
-    "total": 2500.0,
-    "unit_price": 2799.2,
-    "url": "https://store.shopping.yahoo.co.jp/liquor-boss2/30937bc5.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/liquor-boss2_30937bc5",
-    "review_avg": 0.0,
-    "review_count": 0,
-    "point_rate": 1
-   },
-   {
     "code": "g--shop_b0h74mh3j7",
     "name": "【GURAMU珈琲工房】コーヒー豆 粉 （2kg (500g×4袋) トラディショナルブレンド）中細挽き 珈琲豆 大容量 業務用",
     "shop": "G-ショップ",
@@ -1157,6 +1157,19 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/dripcoffee_rcas-500-4",
     "review_avg": 4.46,
     "review_count": 402,
+    "point_rate": 1
+   },
+   {
+    "code": "liquor-boss2_30937bc5",
+    "name": "送料無料 藤田珈琲 オリジナルブレンドコーヒー 深煎り 500g×5袋 コーヒー 珈琲 粉末 粉 ドリップ",
+    "shop": "リカーBOSS 2号店",
+    "price": 7138,
+    "total": 2500.0,
+    "unit_price": 2855.2,
+    "url": "https://store.shopping.yahoo.co.jp/liquor-boss2/30937bc5.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/liquor-boss2_30937bc5",
+    "review_avg": 0.0,
+    "review_count": 0,
     "point_rate": 1
    },
    {
@@ -1260,7 +1273,7 @@
     "url": "https://store.shopping.yahoo.co.jp/sawaicoffee/esr1200.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/sawaicoffee_esr1200",
     "review_avg": 4.6,
-    "review_count": 143,
+    "review_count": 144,
     "point_rate": 2
    },
    {
@@ -1300,19 +1313,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/fujitacoffee_coffee-0126",
     "review_avg": 4.62,
     "review_count": 1031,
-    "point_rate": 1
-   },
-   {
-    "code": "fujitacoffee_coffee-0177",
-    "name": "コーヒー豆 コーヒー粉 コーヒー 珈琲豆 珈琲 焙煎 こーひーまめ 自家焙煎 プレミアムラオスブレンド,モカブレンド 各500g×2袋セット(合計2kg) 送料無料",
-    "shop": "コーヒー屋さんの手造り藤田珈琲",
-    "price": 6370,
-    "total": 2000.0,
-    "unit_price": 3185.0,
-    "url": "https://store.shopping.yahoo.co.jp/fujitacoffee/coffee-0177.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/fujitacoffee_coffee-0177",
-    "review_avg": 4.38,
-    "review_count": 663,
     "point_rate": 1
    }
   ],
@@ -1367,6 +1367,19 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/cafe_9217",
     "review_avg": 4.34,
     "review_count": 179,
+    "point_rate": 1
+   },
+   {
+    "code": "rd-lohaco_p001194",
+    "name": "コーヒー粉 オリジナルブレンド コク深め 1セット（1kg×4袋） 大容量 4kg オリジナル",
+    "shop": "LOHACO by アスクル",
+    "price": 9936,
+    "total": 4000.0,
+    "unit_price": 2484.0,
+    "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/p001194/",
+    "image": "https://item-shopping.c.yimg.jp/i/g/rd-lohaco_p001194",
+    "review_avg": 4.6,
+    "review_count": 42,
     "point_rate": 1
    },
    {
@@ -1484,7 +1497,7 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/gourmetcoffee_2619-03a",
     "review_avg": 4.54,
     "review_count": 16410,
-    "point_rate": 2
+    "point_rate": 1
    },
    {
     "code": "kameyamastore_cos-572378",
@@ -1552,19 +1565,6 @@
     "point_rate": 1
    },
    {
-    "code": "liquor-boss2_30937bc5",
-    "name": "送料無料 藤田珈琲 オリジナルブレンドコーヒー 深煎り 500g×5袋 コーヒー 珈琲 粉末 粉 ドリップ",
-    "shop": "リカーBOSS 2号店",
-    "price": 6998,
-    "total": 2500.0,
-    "unit_price": 2799.2,
-    "url": "https://store.shopping.yahoo.co.jp/liquor-boss2/30937bc5.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/liquor-boss2_30937bc5",
-    "review_avg": 0.0,
-    "review_count": 0,
-    "point_rate": 1
-   },
-   {
     "code": "g--shop_b0h74mh3j7",
     "name": "【GURAMU珈琲工房】コーヒー豆 粉 （2kg (500g×4袋) トラディショナルブレンド）中細挽き 珈琲豆 大容量 業務用",
     "shop": "G-ショップ",
@@ -1588,6 +1588,19 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/dripcoffee_rcas-500-4",
     "review_avg": 4.46,
     "review_count": 402,
+    "point_rate": 1
+   },
+   {
+    "code": "liquor-boss2_30937bc5",
+    "name": "送料無料 藤田珈琲 オリジナルブレンドコーヒー 深煎り 500g×5袋 コーヒー 珈琲 粉末 粉 ドリップ",
+    "shop": "リカーBOSS 2号店",
+    "price": 7138,
+    "total": 2500.0,
+    "unit_price": 2855.2,
+    "url": "https://store.shopping.yahoo.co.jp/liquor-boss2/30937bc5.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/liquor-boss2_30937bc5",
+    "review_avg": 0.0,
+    "review_count": 0,
     "point_rate": 1
    },
    {
@@ -1692,19 +1705,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/gaudi-bakery_coffee-090-1kg",
     "review_avg": 4.28,
     "review_count": 76,
-    "point_rate": 1
-   },
-   {
-    "code": "rd-lohaco_re22061",
-    "name": "（セール）【コーヒー粉】UCC 職人の珈琲 深いコクのスペシャルブレンド SAP 280g 1セット（×6袋）",
-    "shop": "LOHACO by アスクル",
-    "price": 5133,
-    "total": 1680.0,
-    "unit_price": 3055.4,
-    "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/re22061/",
-    "image": "https://item-shopping.c.yimg.jp/i/g/rd-lohaco_re22061",
-    "review_avg": 0.0,
-    "review_count": 1,
     "point_rate": 1
    }
   ]

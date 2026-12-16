@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16T06:30:52.636657+09:00",
+ "updated": "2026-12-17T05:56:31.079497+09:00",
  "marketplace": "Yahoo!ショッピング",
- "pool_size": 187,
+ "pool_size": 184,
  "items": [
   {
    "code": "sheepwingten_save-s5",
@@ -13,7 +13,7 @@
    "url": "https://store.shopping.yahoo.co.jp/sheepwingten/save-s5.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/sheepwingten_save-s5",
    "review_avg": 4.68,
-   "review_count": 272,
+   "review_count": 273,
    "point_rate": 1
   },
   {
@@ -27,19 +27,6 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/sheepwingten_save-s3",
    "review_avg": 4.44,
    "review_count": 224,
-   "point_rate": 1
-  },
-  {
-   "code": "sheepwingten_save-ame5",
-   "name": "SAVE アメイジング 大豆プレーン ( 5kg ) ソイプロテイン 大豆プロテイン プロテイン 専用スプーン付 5kg",
-   "shop": "シープウイング ヤフー店",
-   "price": 6280,
-   "total": 5000.0,
-   "unit_price": 1256.0,
-   "url": "https://store.shopping.yahoo.co.jp/sheepwingten/save-ame5.html",
-   "image": "https://item-shopping.c.yimg.jp/i/g/sheepwingten_save-ame5",
-   "review_avg": 4.48,
-   "review_count": 56,
    "point_rate": 1
   },
   {
@@ -69,19 +56,6 @@
    "point_rate": 1
   },
   {
-   "code": "libertylife_ogarsoy06",
-   "name": "ソイプロテイン 5kg プレーン 国内加工 大豆プロテイン 【OgarMade】オーガーメイド",
-   "shop": "SAIJIRUSHI公式Yahoo!店",
-   "price": 7700,
-   "total": 5000.0,
-   "unit_price": 1540.0,
-   "url": "https://store.shopping.yahoo.co.jp/libertylife/ogarsoy06.html",
-   "image": "https://item-shopping.c.yimg.jp/i/g/libertylife_ogarsoy06",
-   "review_avg": 4.65,
-   "review_count": 31,
-   "point_rate": 5
-  },
-  {
    "code": "grong_grong-770",
    "name": "12/18〜ポイント10%＋限定クーポン｜グロング ソイプロテイン 3kg プレーン プロテイン ソイ 大豆プロテイン 甘味料無添加 シンプルソイプロテイン 爆買",
    "shop": "GronG Yahoo!店",
@@ -91,7 +65,7 @@
    "url": "https://store.shopping.yahoo.co.jp/grong/grong-770.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/grong_grong-770",
    "review_avg": 4.51,
-   "review_count": 71,
+   "review_count": 72,
    "point_rate": 1
   },
   {
@@ -130,7 +104,7 @@
    "url": "https://store.shopping.yahoo.co.jp/hogarakagenki/daizuus-03.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/hogarakagenki_daizuus-03",
    "review_avg": 4.48,
-   "review_count": 437,
+   "review_count": 438,
    "point_rate": 1
   },
   {
@@ -168,8 +142,8 @@
    "unit_price": 1860.0,
    "url": "https://store.shopping.yahoo.co.jp/aemotion/soypro500-6.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/aemotion_soypro500-6",
-   "review_avg": 4.55,
-   "review_count": 229,
+   "review_avg": 4.56,
+   "review_count": 227,
    "point_rate": 1
   },
   {
@@ -195,7 +169,7 @@
    "url": "https://store.shopping.yahoo.co.jp/grong/grong-771.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/grong_grong-771",
    "review_avg": 4.52,
-   "review_count": 625,
+   "review_count": 626,
    "point_rate": 1
   },
   {
@@ -208,7 +182,7 @@
    "url": "https://store.shopping.yahoo.co.jp/limitest/75002100.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/limitest_75002100",
    "review_avg": 4.18,
-   "review_count": 60,
+   "review_count": 61,
    "point_rate": 1
   },
   {
@@ -299,7 +273,7 @@
    "url": "https://store.shopping.yahoo.co.jp/aemotion/chocopro500-6.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/aemotion_chocopro500-6",
    "review_avg": 4.56,
-   "review_count": 721,
+   "review_count": 723,
    "point_rate": 1
   },
   {
@@ -377,7 +351,7 @@
    "url": "https://store.shopping.yahoo.co.jp/x-plosion/mxpfl-ch.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/x-plosion_mxpfl-ch",
    "review_avg": 4.63,
-   "review_count": 110,
+   "review_count": 111,
    "point_rate": 1
   },
   {
@@ -390,17 +364,41 @@
    "url": "https://store.shopping.yahoo.co.jp/grong/grong-715.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/grong_grong-715",
    "review_avg": 4.4,
-   "review_count": 794,
+   "review_count": 795,
    "point_rate": 1
+  },
+  {
+   "code": "sheepwingten_save-casein3",
+   "name": "カゼイン&amp;ホエイ (3kg) SAVEプロテイン カゼイン &amp; ホエイ プレーン 無添加 吸収スロープロテイン 3kg",
+   "shop": "シープウイング ヤフー店",
+   "price": 7490,
+   "total": 3000.0,
+   "unit_price": 2496.7,
+   "url": "https://store.shopping.yahoo.co.jp/sheepwingten/save-casein3.html",
+   "image": "https://item-shopping.c.yimg.jp/i/g/sheepwingten_save-casein3",
+   "review_avg": 4.0,
+   "review_count": 19,
+   "point_rate": 1
+  },
+  {
+   "code": "libertylife_ogargeiner01",
+   "name": "ウェイトゲイナー ウエイトゲイナー プロテイン 3kg 増量 太る バルクアップ 筋トレ トレーニング 国内加工 【OgarMade】オーガーメイド",
+   "shop": "SAIJIRUSHI公式Yahoo!店",
+   "price": 8460,
+   "total": 3000.0,
+   "unit_price": 2820.0,
+   "url": "https://store.shopping.yahoo.co.jp/libertylife/ogargeiner01.html",
+   "image": "https://item-shopping.c.yimg.jp/i/g/libertylife_ogargeiner01",
+   "review_avg": 4.49,
+   "review_count": 55,
+   "point_rate": 5
   }
  ],
  "all_unit_prices": [
   1036.0,
   1193.3,
-  1256.0,
   1398.0,
   1426.7,
-  1540.0,
   1660.0,
   1660.0,
   1696.7,
@@ -446,24 +444,25 @@
   3650.0,
   3679.0,
   3680.0,
-  3720.0,
   3780.0,
-  3820.0,
   3826.7,
   3879.0,
   3989.5,
   3993.3,
-  4064.4,
+  4053.3,
+  4053.3,
+  4055.6,
   4066.7,
+  4174.5,
   4249.5,
   4288.9,
   4296.7,
   4298.9,
   4380.0,
-  4442.2,
   4480.0,
   4531.1,
   4564.4,
+  4575.6,
   4593.3,
   4596.7,
   4600.0,
@@ -482,21 +481,21 @@
   4980.0,
   4980.0,
   4993.3,
-  4999.0,
+  5057.7,
   5200.0,
   5226.7,
-  5280.0,
   5300.0,
   5326.7,
   5480.0,
   5500.0,
-  5521.1,
-  5522.2,
+  5515.6,
+  5515.6,
+  5516.7,
   5590.0,
   5680.0,
   5780.0,
-  5780.0,
   5880.0,
+  5900.0,
   5900.0,
   5930.0,
   5933.3,
@@ -519,37 +518,34 @@
   6378.9,
   6378.9,
   6430.0,
-  6461.2,
-  6473.8,
+  6486.2,
   6500.0,
   6563.3,
   6588.0,
   6588.0,
   6610.6,
   6633.0,
-  6653.3,
   6660.0,
   6660.0,
   6663.3,
   6690.0,
   6700.0,
+  6722.5,
   6760.0,
   6780.0,
   6851.2,
   6880.0,
-  6887.5,
   6890.0,
-  6960.0,
   6980.0,
   6980.0,
   6980.0,
-  6998.9,
   7000.0,
   7032.7,
   7033.3,
   7043.3,
   7160.5,
   7190.0,
+  7248.8,
   7293.3,
   7330.0,
   7406.3,
@@ -558,6 +554,7 @@
   7776.7,
   7827.1,
   7828.6,
+  7882.0,
   7890.0,
   7933.0,
   7980.0,
@@ -571,11 +568,11 @@
   8640.0,
   8640.0,
   8742.0,
+  8745.7,
   8826.7,
   8900.0,
   8980.0,
   9933.3,
-  9942.9,
   9980.0,
   11500.0,
   12000.0,
@@ -686,7 +683,7 @@
     "url": "https://store.shopping.yahoo.co.jp/x-plosion/wpcfl-ch.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/x-plosion_wpcfl-ch",
     "review_avg": 4.65,
-    "review_count": 3235,
+    "review_count": 3237,
     "point_rate": 1
    },
    {
@@ -794,16 +791,16 @@
     "point_rate": 1
    },
    {
-    "code": "x-plosion_wpcfl-ch-ge-1-pkorg",
-    "name": "エクスプロージョン WPC 1kg ミルクチョコレート味 100%ホエイプロテイン 大容量 Golden Eggs(イエロー×オレンジ)",
-    "shop": "X-PLOSION Yahoo!店",
-    "price": 4999,
-    "total": 1000.0,
-    "unit_price": 4999.0,
-    "url": "https://store.shopping.yahoo.co.jp/x-plosion/wpcfl-ch-ge-1-pkorg.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/x-plosion_wpcfl-ch-ge-1-pkorg",
-    "review_avg": 4.55,
-    "review_count": 58,
+    "code": "sgline_glico-pp-whey-straw-3kg",
+    "name": "グリコ プロテイン 3kg パワープロダクション マックスロード ホエイプロテイン ストロベリー味 大容量",
+    "shop": "SG Line ヤフー店",
+    "price": 15173,
+    "total": 3000.0,
+    "unit_price": 5057.7,
+    "url": "https://store.shopping.yahoo.co.jp/sgline/glico-pp-whey-straw-3kg.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/sgline_glico-pp-whey-straw-3kg",
+    "review_avg": 0.0,
+    "review_count": 1,
     "point_rate": 1
    },
    {
@@ -830,19 +827,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/watson2023_4571401990154",
     "review_avg": 0.0,
     "review_count": 0,
-    "point_rate": 1
-   },
-   {
-    "code": "bodywings_bodywing-pcm01",
-    "name": "ホエイプロテイン チョコミルク 1kg ボディウイング",
-    "shop": "公式ボディウイング プロテインストア",
-    "price": 5280,
-    "total": 1000.0,
-    "unit_price": 5280.0,
-    "url": "https://store.shopping.yahoo.co.jp/bodywings/bodywing-pcm01.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/bodywings_bodywing-pcm01",
-    "review_avg": 4.29,
-    "review_count": 441,
     "point_rate": 1
    },
    {
@@ -880,8 +864,8 @@
     "unit_price": 5480.0,
     "url": "https://store.shopping.yahoo.co.jp/cheriebrin/naturalmode-whey.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/cheriebrin_naturalmode-whey",
-    "review_avg": 4.42,
-    "review_count": 45,
+    "review_avg": 4.41,
+    "review_count": 46,
     "point_rate": 1
    },
    {
@@ -898,12 +882,25 @@
     "point_rate": 1
    },
    {
+    "code": "growrichjapan_4902777314624-1",
+    "name": "ザバス リッチショコラ味 1800g ホエイプロテイン100 SAVAS",
+    "shop": "Grow-Rich-Japan",
+    "price": 9928,
+    "total": 1800.0,
+    "unit_price": 5515.6,
+    "url": "https://store.shopping.yahoo.co.jp/growrichjapan/4902777314624-1.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/growrichjapan_4902777314624-1",
+    "review_avg": 4.81,
+    "review_count": 43,
+    "point_rate": 1
+   },
+   {
     "code": "litotis_4902777314624-1",
     "name": "ザバス リッチショコラ味 1800g ホエイプロテイン100 SAVAS",
     "shop": "リトティス",
-    "price": 9938,
+    "price": 9928,
     "total": 1800.0,
-    "unit_price": 5521.1,
+    "unit_price": 5515.6,
     "url": "https://store.shopping.yahoo.co.jp/litotis/4902777314624-1.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/litotis_4902777314624-1",
     "review_avg": 4.88,
@@ -914,9 +911,9 @@
     "code": "tksports82_tk0049",
     "name": "明治 SAVAS（ザバス）ホエイプロテイン100 リッチショコラ味 1800g 新品　賞味期限2027年10月以降",
     "shop": "タカハマショップ",
-    "price": 9940,
+    "price": 9930,
     "total": 1800.0,
-    "unit_price": 5522.2,
+    "unit_price": 5516.7,
     "url": "https://store.shopping.yahoo.co.jp/tksports82/tk0049.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/tksports82_tk0049",
     "review_avg": 4.67,
@@ -959,20 +956,20 @@
     "url": "https://store.shopping.yahoo.co.jp/nippon-shinyaku/4510a01.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/nippon-shinyaku_4510a01",
     "review_avg": 4.58,
-    "review_count": 478,
+    "review_count": 479,
     "point_rate": 1
    },
    {
-    "code": "watson2023_4580695316311",
-    "name": "VALX バルクス ハイブリッド プロテイン 1kg チョコレート風味 ホエイ WPC ソイ 山本義徳監修 国内製造 オールインワン 鉄分亜鉛カルシウムマグネシウムビタミン",
-    "shop": "Watson2023",
-    "price": 5780,
-    "total": 1000.0,
-    "unit_price": 5780.0,
-    "url": "https://store.shopping.yahoo.co.jp/watson2023/4580695316311.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/watson2023_4580695316311",
-    "review_avg": 0.0,
-    "review_count": 2,
+    "code": "cscjp_8600hu10502",
+    "name": "ホエイプロテイン 2kg 1kg×2袋 ハルクファクター たんぱく質 WPC ダイエット おいしい 美味しい うまい プロテイン パウダー 女性 男性 国内製造",
+    "shop": "シーエスシーYahoo!ショッピング店",
+    "price": 11760,
+    "total": 2000.0,
+    "unit_price": 5880.0,
+    "url": "https://store.shopping.yahoo.co.jp/cscjp/8600hu10502.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/cscjp_8600hu10502",
+    "review_avg": 4.64,
+    "review_count": 179,
     "point_rate": 1
    }
   ],
@@ -987,7 +984,7 @@
     "url": "https://store.shopping.yahoo.co.jp/sheepwingten/save-s5.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/sheepwingten_save-s5",
     "review_avg": 4.68,
-    "review_count": 272,
+    "review_count": 273,
     "point_rate": 1
    },
    {
@@ -1001,19 +998,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/sheepwingten_save-s3",
     "review_avg": 4.44,
     "review_count": 224,
-    "point_rate": 1
-   },
-   {
-    "code": "sheepwingten_save-ame5",
-    "name": "SAVE アメイジング 大豆プレーン ( 5kg ) ソイプロテイン 大豆プロテイン プロテイン 専用スプーン付 5kg",
-    "shop": "シープウイング ヤフー店",
-    "price": 6280,
-    "total": 5000.0,
-    "unit_price": 1256.0,
-    "url": "https://store.shopping.yahoo.co.jp/sheepwingten/save-ame5.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/sheepwingten_save-ame5",
-    "review_avg": 4.48,
-    "review_count": 56,
     "point_rate": 1
    },
    {
@@ -1043,19 +1027,6 @@
     "point_rate": 1
    },
    {
-    "code": "libertylife_ogarsoy06",
-    "name": "ソイプロテイン 5kg プレーン 国内加工 大豆プロテイン 【OgarMade】オーガーメイド",
-    "shop": "SAIJIRUSHI公式Yahoo!店",
-    "price": 7700,
-    "total": 5000.0,
-    "unit_price": 1540.0,
-    "url": "https://store.shopping.yahoo.co.jp/libertylife/ogarsoy06.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/libertylife_ogarsoy06",
-    "review_avg": 4.65,
-    "review_count": 31,
-    "point_rate": 5
-   },
-   {
     "code": "grong_grong-770",
     "name": "12/18〜ポイント10%＋限定クーポン｜グロング ソイプロテイン 3kg プレーン プロテイン ソイ 大豆プロテイン 甘味料無添加 シンプルソイプロテイン 爆買",
     "shop": "GronG Yahoo!店",
@@ -1065,7 +1036,7 @@
     "url": "https://store.shopping.yahoo.co.jp/grong/grong-770.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/grong_grong-770",
     "review_avg": 4.51,
-    "review_count": 71,
+    "review_count": 72,
     "point_rate": 1
    },
    {
@@ -1104,7 +1075,7 @@
     "url": "https://store.shopping.yahoo.co.jp/hogarakagenki/daizuus-03.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/hogarakagenki_daizuus-03",
     "review_avg": 4.48,
-    "review_count": 437,
+    "review_count": 438,
     "point_rate": 1
    },
    {
@@ -1116,8 +1087,8 @@
     "unit_price": 1860.0,
     "url": "https://store.shopping.yahoo.co.jp/aemotion/soypro500-6.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/aemotion_soypro500-6",
-    "review_avg": 4.55,
-    "review_count": 229,
+    "review_avg": 4.56,
+    "review_count": 227,
     "point_rate": 1
    },
    {
@@ -1143,7 +1114,7 @@
     "url": "https://store.shopping.yahoo.co.jp/grong/grong-771.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/grong_grong-771",
     "review_avg": 4.52,
-    "review_count": 625,
+    "review_count": 626,
     "point_rate": 1
    },
    {
@@ -1156,7 +1127,7 @@
     "url": "https://store.shopping.yahoo.co.jp/limitest/75002100.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/limitest_75002100",
     "review_avg": 4.18,
-    "review_count": 60,
+    "review_count": 61,
     "point_rate": 1
    },
    {
@@ -1234,7 +1205,7 @@
     "url": "https://store.shopping.yahoo.co.jp/aemotion/chocopro500-6.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/aemotion_chocopro500-6",
     "review_avg": 4.56,
-    "review_count": 721,
+    "review_count": 723,
     "point_rate": 1
    },
    {
@@ -1312,7 +1283,7 @@
     "url": "https://store.shopping.yahoo.co.jp/grong/grong-715.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/grong_grong-715",
     "review_avg": 4.4,
-    "review_count": 794,
+    "review_count": 795,
     "point_rate": 1
    },
    {
@@ -1337,8 +1308,8 @@
     "unit_price": 2880.0,
     "url": "https://store.shopping.yahoo.co.jp/aemotion/chocopro500-2.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/aemotion_chocopro500-2",
-    "review_avg": 4.36,
-    "review_count": 1636,
+    "review_avg": 4.37,
+    "review_count": 1638,
     "point_rate": 1
    },
    {
@@ -1365,6 +1336,32 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/limitest_75001100",
     "review_avg": 4.64,
     "review_count": 11,
+    "point_rate": 1
+   },
+   {
+    "code": "grong_grong-765",
+    "name": "12/18〜ポイント5%＋最大600円OFFクーポン｜ソイプロテイン 大豆プロテイン 植物由来甘味料 ステビア使用 ビタミン11種 ミネラル3種 3kg GronG 大容量 爆買",
+    "shop": "GronG Yahoo!店",
+    "price": 8980,
+    "total": 3000.0,
+    "unit_price": 2993.3,
+    "url": "https://store.shopping.yahoo.co.jp/grong/grong-765.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/grong_grong-765",
+    "review_avg": 4.54,
+    "review_count": 120,
+    "point_rate": 1
+   },
+   {
+    "code": "babycresco_ambique-17a",
+    "name": "ソイプロテイン 1kg×2個セット チョコ バナナ レビューで500円OFF ダイエット 健康 美容 乳酸菌100億 ビタミン11種 美味しい 飲みやすい 爆買",
+    "shop": "SOLIA SHOP Yahoo!店",
+    "price": 6660,
+    "total": 2000.0,
+    "unit_price": 3330.0,
+    "url": "https://store.shopping.yahoo.co.jp/babycresco/ambique-17a.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/babycresco_ambique-17a",
+    "review_avg": 4.46,
+    "review_count": 24,
     "point_rate": 1
    }
   ],
@@ -1405,7 +1402,7 @@
     "url": "https://store.shopping.yahoo.co.jp/grong/grong-770.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/grong_grong-770",
     "review_avg": 4.51,
-    "review_count": 71,
+    "review_count": 72,
     "point_rate": 1
    },
    {
@@ -1444,7 +1441,7 @@
     "url": "https://store.shopping.yahoo.co.jp/hogarakagenki/daizuus-03.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/hogarakagenki_daizuus-03",
     "review_avg": 4.48,
-    "review_count": 437,
+    "review_count": 438,
     "point_rate": 1
    },
    {
@@ -1482,8 +1479,8 @@
     "unit_price": 1860.0,
     "url": "https://store.shopping.yahoo.co.jp/aemotion/soypro500-6.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/aemotion_soypro500-6",
-    "review_avg": 4.55,
-    "review_count": 229,
+    "review_avg": 4.56,
+    "review_count": 227,
     "point_rate": 1
    },
    {
@@ -1496,7 +1493,7 @@
     "url": "https://store.shopping.yahoo.co.jp/grong/grong-771.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/grong_grong-771",
     "review_avg": 4.52,
-    "review_count": 625,
+    "review_count": 626,
     "point_rate": 1
    },
    {
@@ -1509,7 +1506,7 @@
     "url": "https://store.shopping.yahoo.co.jp/limitest/75002100.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/limitest_75002100",
     "review_avg": 4.18,
-    "review_count": 60,
+    "review_count": 61,
     "point_rate": 1
    },
    {
@@ -1561,7 +1558,7 @@
     "url": "https://store.shopping.yahoo.co.jp/aemotion/chocopro500-6.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/aemotion_chocopro500-6",
     "review_avg": 4.56,
-    "review_count": 721,
+    "review_count": 723,
     "point_rate": 1
    },
    {
@@ -1587,7 +1584,7 @@
     "url": "https://store.shopping.yahoo.co.jp/x-plosion/mxpfl-ch.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/x-plosion_mxpfl-ch",
     "review_avg": 4.63,
-    "review_count": 110,
+    "review_count": 111,
     "point_rate": 1
    },
    {
@@ -1612,7 +1609,7 @@
     "unit_price": 2820.0,
     "url": "https://store.shopping.yahoo.co.jp/libertylife/ogargeiner01.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/libertylife_ogargeiner01",
-    "review_avg": 4.47,
+    "review_avg": 4.49,
     "review_count": 55,
     "point_rate": 5
    },
