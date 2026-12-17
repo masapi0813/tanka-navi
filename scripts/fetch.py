@@ -149,6 +149,7 @@ def main() -> int:
         ranked, stats = build_ranking(cat, items)
         subs = {sub["slug"]: select_sub(ranked, sub) for sub in cat.get("subpages", [])}
         stats["ranked"] = len(ranked)
+        stats["affiliate_links"] = sum(1 for x in ranked if "valuecommerce" in x["url"] or "hb.afl.rakuten" in x["url"])
         stats["subpages"] = {k: len(v) for k, v in subs.items()}
         day_stats[cat["slug"]] = stats
         print(f"[{cat['slug']}] fetched={stats['fetched']} ranked={len(ranked)} unparsed={stats['unparsed']} subs={stats['subpages']}")
@@ -167,6 +168,14 @@ def main() -> int:
             if v:
                 history.setdefault(f"{cat['slug']}/{k}", {})[today] = v[0]["unit_price"]
 
+    total = sum(v.get("ranked", 0) for k, v in day_stats.items() if isinstance(v, dict))
+    aff = sum(v.get("affiliate_links", 0) for k, v in day_stats.items() if isinstance(v, dict))
+    has_id = bool(os.environ.get("YAHOO_VC_AFFILIATE_ID") or os.environ.get("RAKUTEN_AFFILIATE_ID"))
+    print(f"affiliate: id_set={has_id} links={aff}/{total}")
+    if not has_id:
+        print("::warning::アフィリエイトIDが未設定のため、リンクは通常URLです（報酬は発生しません）")
+    elif total and aff == 0:
+        print("::warning::アフィリエイトIDは設定済みですが、アフィリエイトURLになっていません。IDの形式を確認してください")
     all_stats[today] = day_stats
     for old in sorted(all_stats)[:-60]:
         del all_stats[old]
