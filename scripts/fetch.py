@@ -131,8 +131,10 @@ def main() -> int:
     vc = config["site"].get("valuecommerce") or {}
     if vc.get("sid") and vc.get("pid"):
         # API仕様で確認済みの形式（2026-12-18の実行で、URLがアフィリエイトリンクになることを確認）
-        os.environ.setdefault("YAHOO_VC_AFFILIATE_ID",
-                              f"//ck.jp.ap.valuecommerce.com/servlet/referral?sid={vc['sid']}&pid={vc['pid']}&vc_url=")
+        # ワークフローは未登録のSecretを空文字で渡すため、空なら設定ファイルの値を使う
+        if not os.environ.get("YAHOO_VC_AFFILIATE_ID"):
+            os.environ["YAHOO_VC_AFFILIATE_ID"] = (
+                f"//ck.jp.ap.valuecommerce.com/servlet/referral?sid={vc['sid']}&pid={vc['pid']}&vc_url=")
     day_stats = {"_marketplace": provider.name}
 
     def search(kw: str, combos) -> list[dict]:
