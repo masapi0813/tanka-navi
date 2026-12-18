@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-19T05:53:21.370091+09:00",
+ "updated": "2026-12-19T07:01:02.234232+09:00",
  "marketplace": "Yahoo!ショッピング",
- "pool_size": 236,
+ "pool_size": 238,
  "items": [
   {
    "code": "kilat_s01558",
@@ -483,6 +483,7 @@
   666.7,
   673.2,
   684.0,
+  719.3,
   728.3,
   736.0,
   741.6,
@@ -497,6 +498,7 @@
   784.7,
   787.4,
   788.4,
+  789.2,
   789.8,
   792.0,
   793.3,
@@ -934,6 +936,19 @@
     "point_rate": 1
    },
    {
+    "code": "sgline_volcano-cento-500g-12",
+    "name": "ボルカノ ボルカノチェント 1.6mm 500g パスタ 家庭用 スパゲッティ 乾麺 デュラムセモリナ セモリナ粉 国産 イタリアン 常温保存 12個",
+    "shop": "SG Line ヤフー店",
+    "price": 4316,
+    "total": 6000.0,
+    "unit_price": 719.3,
+    "url": "https://store.shopping.yahoo.co.jp/sgline/volcano-cento-500g-12.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/sgline_volcano-cento-500g-12",
+    "review_avg": 0.0,
+    "review_count": 0,
+    "point_rate": 1
+   },
+   {
     "code": "tabemon-dikara_2347",
     "name": "有機全粒粉 スパゲティ 500g×12袋 1.6mm アルチェネロ 有機JAS EU有機認定 オーガニック パスタ 有機パスタ 有機小麦",
     "shop": "食べもんぢから.Yahoo!店",
@@ -1009,19 +1024,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/kitchen-garden_10012806",
     "review_avg": 4.67,
     "review_count": 15,
-    "point_rate": 1
-   },
-   {
-    "code": "soukaidrink_594926",
-    "name": "アルチェネロ 有機全粒粉スパゲッティ 1.6mm ( 500g×12セット )/ アルチェネロ",
-    "shop": "爽快ドリンク専門店",
-    "price": 4752,
-    "total": 6000.0,
-    "unit_price": 792.0,
-    "url": "https://store.shopping.yahoo.co.jp/soukaidrink/594926.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/soukaidrink_594926",
-    "review_avg": 0.0,
-    "review_count": 0,
     "point_rate": 1
    }
   ],
