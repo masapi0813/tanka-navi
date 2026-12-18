@@ -781,14 +781,14 @@
  "2026-12-19": {
   "_marketplace": "Yahoo!ショッピング",
   "coffee": {
-   "affiliate_links": 0,
+   "affiliate_links": 130,
    "duplicates": 31,
    "fetched": 600,
    "ng": 98,
    "off_category": 9,
    "out_of_range": 10,
    "postage": 0,
-   "ranked": 135,
+   "ranked": 136,
    "subpages": {
     "1kg": 30,
     "beans": 30,
@@ -814,12 +814,12 @@
    ]
   },
   "pasta": {
-   "affiliate_links": 0,
+   "affiliate_links": 232,
    "duplicates": 23,
    "fetched": 700,
-   "ng": 59,
+   "ng": 60,
    "off_category": 31,
-   "out_of_range": 39,
+   "out_of_range": 38,
    "postage": 0,
    "ranked": 238,
    "subpages": {
@@ -848,14 +848,14 @@
    ]
   },
   "protein": {
-   "affiliate_links": 0,
+   "affiliate_links": 176,
    "duplicates": 63,
    "fetched": 600,
    "ng": 44,
    "off_category": 4,
    "out_of_range": 0,
    "postage": 0,
-   "ranked": 183,
+   "ranked": 184,
    "subpages": {
     "3kg": 30,
     "soy": 30,
@@ -864,8 +864,8 @@
    "unparsed": 13,
    "unparsed_samples": [
     "エゾボリック ホエイ プロテイン 1kg チョコレート味 [1食当たり タンパク質 25.2g] 北海道発 プロテイン専門店 EZOBOLIC 国内製造",
-    "ソイプロテイン 1kg プレーン 甘くない 大豆プロテイン 香料・甘味料不使用 国内製造 たんぱく質84.9g（100gあたり） 約50回分",
     "【人工甘味料不使用でリニューアル】 SAVE ホエイプロテイン WPC 新やみつき チョコ 風味 ( 750g ) ← 1kg から 750gに変更",
+    "ソイプロテイン 1kg プレーン 甘くない 大豆プロテイン 香料・甘味料不使用 国内製造 たんぱく質84.9g（100gあたり） 約50回分",
     "SAVE スーパープライス 大豆プレーン ( 750g ) 大豆プロテイン ソイプロテイン 人口甘味料不使用【 1kg から750gへ変更】",
     "SAVE プレミアム 大豆プレーン ( 850g ) ソイプロテイン 大豆プロテイン 人口甘味料不使用 【1kgから850gへの変更あり】",
     "プロテイン 女性専用 タンパクオトメ ホエイプロティン ソイプロテイン タンパク質 美容 サプリメント wpi おきかえ ダイエット",
@@ -879,7 +879,7 @@
    ]
   },
   "rice": {
-   "affiliate_links": 0,
+   "affiliate_links": 301,
    "duplicates": 41,
    "fetched": 1150,
    "ng": 112,
@@ -907,7 +907,7 @@
    ]
   },
   "sparkling": {
-   "affiliate_links": 0,
+   "affiliate_links": 139,
    "duplicates": 7,
    "fetched": 700,
    "ng": 66,
@@ -941,14 +941,14 @@
    ]
   },
   "water": {
-   "affiliate_links": 0,
+   "affiliate_links": 191,
    "duplicates": 9,
    "fetched": 700,
-   "ng": 34,
+   "ng": 35,
    "off_category": 22,
    "out_of_range": 3,
    "postage": 0,
-   "ranked": 199,
+   "ranked": 197,
    "subpages": {
     "2l": 30,
     "500ml": 30,
