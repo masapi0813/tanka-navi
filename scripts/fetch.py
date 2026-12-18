@@ -128,6 +128,11 @@ def main() -> int:
     history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {}
     stats_path = ROOT / "data/stats.json"
     all_stats = json.loads(stats_path.read_text(encoding="utf-8")) if stats_path.exists() else {}
+    vc = config["site"].get("valuecommerce") or {}
+    if vc.get("sid") and vc.get("pid"):
+        # API仕様で確認済みの形式（2026-12-18の実行で、URLがアフィリエイトリンクになることを確認）
+        os.environ.setdefault("YAHOO_VC_AFFILIATE_ID",
+                              f"//ck.jp.ap.valuecommerce.com/servlet/referral?sid={vc['sid']}&pid={vc['pid']}&vc_url=")
     day_stats = {"_marketplace": provider.name}
 
     def search(kw: str, combos) -> list[dict]:

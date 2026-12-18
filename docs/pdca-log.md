@@ -50,3 +50,10 @@
 ### 運営者へのお願い
 - 楽天ウェブサービスでアプリIDとアクセスキーを取得し、GitHub Secrets に登録する。
 - Google Search Console にサイトを登録し、sitemap.xml を送信する。
+
+## 2026-12-18 アフィリエイトリンク化
+
+- **Plan**: バリューコマースの審査とYahoo!ショッピング提携が完了したので、商品リンクを報酬の出るリンクにする。
+- **Do**: API の affiliate_id に渡す形式を5通り試した（GitHub Actions 上で本番の Client ID を使用）。referral URL の形式（`//ck.jp.ap.valuecommerce.com/servlet/referral?sid=…&pid=…&vc_url=`）だけが有効で、sid だけ、pid だけ、`sid=…&pid=…` は通常URLのままだった。sid と pid を config に設定した。
+- **Check**: 毎日の実行ログに出る `affiliate: links=…/…` で、ほぼ全商品がアフィリエイトリンクになっているかを見る。
+- **Act**: 報酬が出始めたら、運営者に共有してもらって記録する（D19）。

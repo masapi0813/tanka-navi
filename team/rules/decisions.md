@@ -26,3 +26,4 @@
 | D19 | 2026-12-13 | 報酬額を docs/pdca-log.md に書いてよい（リポジトリは公開されていることを運営者に伝えたうえで） | 有効 | metrics.md, R25 |
 | D20 | 2026-12-13 | 運営者が追加するNG表現・NG企画は現時点でなし（追加があれば随時反映） | 有効 | ng-expressions.md, ng-plans.md |
 | D21 | 2026-12-14 | 楽天ウェブサービスのキー発行ページが503エラーで登録できないため、楽天は一旦保留にし、Yahoo!ショッピング（アフィリエイトはバリューコマース経由）に切り替える。チームのルール内の「楽天」は「販売先」と読み替える | 有効 | 全体、config/categories.json の site.marketplace |
+| D22 | 2026-12-18 | バリューコマースのYahoo!ショッピング提携が完了。API の affiliate_id は `//ck.jp.ap.valuecommerce.com/servlet/referral?sid=…&pid=…&vc_url=` 形式で渡す（sid だけ、pid だけ、`sid=…&pid=…` は無効だったことを実際の実行で確認）。sid と pid は config に置く | 有効 | config/categories.json, scripts/fetch.py |

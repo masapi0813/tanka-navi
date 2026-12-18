@@ -23,10 +23,9 @@ GitHub Actions が毎日、販売先の公式APIで商品を取得し、GitHub P
 現在の販売先は **Yahoo!ショッピング**（楽天は保留中）。
 
 1. [Yahoo!デベロッパーネットワーク](https://developer.yahoo.co.jp/) で、Yahoo! JAPAN ID でログインし、アプリケーションを登録して **Client ID** を取得する。
-2. [バリューコマース](https://www.valuecommerce.ne.jp/) にアフィリエイトサイトとして登録し、Yahoo!ショッピングのプログラムと提携して、**バリューコマースのアフィリエイトID** を確認する。
-3. GitHub の **Settings → Secrets and variables → Actions** に登録する。
-   - `YAHOO_APP_ID`（Client ID）
-   - `YAHOO_VC_AFFILIATE_ID`（バリューコマースのアフィリエイトID）
+2. [バリューコマース](https://www.valuecommerce.ne.jp/) にアフィリエイトサイトとして登録し、Yahoo!ショッピングのプログラムと提携する。テキスト広告の広告コードにある `sid` と `pid` を `config/categories.json` の `site.valuecommerce` に書く（公開リンクに含まれる番号なので秘密ではない）。
+3. GitHub の **Settings → Secrets and variables → Actions** に `YAHOO_APP_ID`（Client ID）を登録する。
+   - 任意: `YAHOO_VC_AFFILIATE_ID` を登録すると、設定ファイルの値より優先される（形式は `//ck.jp.ap.valuecommerce.com/servlet/referral?sid=…&pid=…&vc_url=`）。
 4. **Actions** タブで「毎日更新して公開」を **Run workflow** で実行する。
 
 公開URL: https://masapi0813.github.io/tanka-navi/

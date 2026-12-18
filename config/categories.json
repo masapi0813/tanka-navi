@@ -4,7 +4,12 @@
     "tagline": "Yahoo!ショッピングの食品・日用品を「1kgあたり」「1Lあたり」の価格で毎日比較",
     "base_url": "",
     "google_site_verification": "NVkOPSEfptmM5i5sn8lkV26JwYdefnwv5EXisSyJ84A",
-    "marketplace": "yahoo"
+    "marketplace": "yahoo",
+    "valuecommerce": {
+      "sid": "3792763",
+      "pid": "892780458",
+      "_note": "公開リンクに含まれる番号。Yahoo!ショッピング（プログラムID 2136156）のテキスト広告のpid"
+    }
   },
   "categories": [
     {
