@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T05:55:21.773509+09:00",
+ "updated": "2026-12-19T05:53:21.370091+09:00",
  "marketplace": "Yahoo!ショッピング",
- "pool_size": 195,
+ "pool_size": 196,
  "items": [
   {
    "code": "irisplaza_h311615",
@@ -13,7 +13,7 @@
    "url": "https://store.shopping.yahoo.co.jp/irisplaza/h311615.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/irisplaza_h311615",
    "review_avg": 4.66,
-   "review_count": 3698,
+   "review_count": 3699,
    "point_rate": 1
   },
   {
@@ -25,8 +25,8 @@
    "unit_price": 60.0,
    "url": "https://store.shopping.yahoo.co.jp/petkan/310789.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/petkan_310789",
-   "review_avg": 4.64,
-   "review_count": 566,
+   "review_avg": 4.65,
+   "review_count": 567,
    "point_rate": 1
   },
   {
@@ -225,6 +225,19 @@
    "point_rate": 1
   },
   {
+   "code": "komenokura_7256005",
+   "name": "水 2リットル 6本 水 2L ミネラルウォーター 2L 6本 みず 天然水 2L 6本 蛍の郷の天然水 軟水 飲料 丸ボトル (代引不可)(D)",
+   "shop": "食福堂",
+   "price": 988,
+   "total": 12000.0,
+   "unit_price": 82.3,
+   "url": "https://store.shopping.yahoo.co.jp/komenokura/7256005.html",
+   "image": "https://item-shopping.c.yimg.jp/i/g/komenokura_7256005",
+   "review_avg": 0.0,
+   "review_count": 2,
+   "point_rate": 1
+  },
+  {
    "code": "lifedrinkcompany_ayamizu-2000",
    "name": "水 ミネラルウォーター【 彩水 -あやみず- 】軟水  2L 6本 国産 天然水 防災 備蓄水 非常用 ライフドリンク 2リットル 6本入り ポイント消化 爆買",
    "shop": "LIFEDRINKオンラインストア",
@@ -278,7 +291,7 @@
   },
   {
    "code": "wagonsale_4907652305483-48",
-   "name": "ミネラルウォーター 天然水 軟水 ピュアの森 2L 12本セット 日本製 爆買 ブラックフライデー",
+   "name": "ミネラルウォーター 天然水 軟水 ピュアの森 2L 12本セット 日本製 爆買",
    "shop": "わごんせる",
    "price": 1999,
    "total": 24000.0,
@@ -355,6 +368,19 @@
    "point_rate": 1
   },
   {
+   "code": "petkan_7256006",
+   "name": "水 2リットル 12本 水 2L ミネラルウォーター 2L 12本 みず 天然水 2L 12本 蛍の郷の天然水 軟水  丸ボトル (代引不可)(D) ポイント利用 飲料",
+   "shop": "メガストア Yahoo!店",
+   "price": 2060,
+   "total": 24000.0,
+   "unit_price": 85.8,
+   "url": "https://store.shopping.yahoo.co.jp/petkan/7256006.html",
+   "image": "https://item-shopping.c.yimg.jp/i/g/petkan_7256006",
+   "review_avg": 4.71,
+   "review_count": 7,
+   "point_rate": 1
+  },
+  {
    "code": "cliqle_cq-4580360133441",
    "name": "送料無料 1ケース ラベルレス 水 天然水 THE PURE 2000ml 9本 ザ ピュア おしゃれ 北アルプスの天然水 ミネラルウォーター 軟水 国産 2l 2リットル 超PayPay祭",
    "shop": "クリックル",
@@ -365,32 +391,6 @@
    "image": "https://item-shopping.c.yimg.jp/i/g/cliqle_cq-4580360133441",
    "review_avg": 4.79,
    "review_count": 152,
-   "point_rate": 1
-  },
-  {
-   "code": "rd-lohaco_wxj9079",
-   "name": "ミネラルウォーター 500ml ペットボトル 軟水 1セット（96本） オリジナル",
-   "shop": "LOHACO by アスクル",
-   "price": 4224,
-   "total": 48000.0,
-   "unit_price": 88.0,
-   "url": "https://lohaco.yahoo.co.jp/store/h-lohaco/item/wxj9079/",
-   "image": "https://item-shopping.c.yimg.jp/i/g/rd-lohaco_wxj9079",
-   "review_avg": 0.0,
-   "review_count": 2,
-   "point_rate": 1
-  },
-  {
-   "code": "cliqle_pure500water48-t",
-   "name": "東京都のみ送料無料 国産 ミネラルウォーター ピュアの森 500ml 24本×2箱 (計48本) 天然水 軟水 ペットボトル ファスティング 断食 水断食 超PayPay祭",
-   "shop": "クリックル",
-   "price": 2130,
-   "total": 24000.0,
-   "unit_price": 88.8,
-   "url": "https://store.shopping.yahoo.co.jp/cliqle/pure500water48-t.html",
-   "image": "https://item-shopping.c.yimg.jp/i/g/cliqle_pure500water48-t",
-   "review_avg": 4.08,
-   "review_count": 12,
    "point_rate": 1
   }
  ],
@@ -412,6 +412,7 @@
   81.7,
   81.7,
   82.2,
+  82.3,
   82.5,
   82.5,
   83.2,
@@ -422,6 +423,7 @@
   83.3,
   83.8,
   83.8,
+  85.8,
   87.8,
   88.0,
   88.8,
@@ -432,6 +434,7 @@
   90.0,
   90.0,
   91.7,
+  91.7,
   93.3,
   93.4,
   94.0,
@@ -441,7 +444,9 @@
   98.3,
   98.8,
   98.9,
+  99.2,
   101.0,
+  101.1,
   101.6,
   101.6,
   101.8,
@@ -471,11 +476,9 @@
   116.6,
   117.1,
   118.3,
-  118.8,
   119.5,
   122.9,
   123.3,
-  124.2,
   124.2,
   124.2,
   124.2,
@@ -493,9 +496,7 @@
   131.7,
   135.0,
   135.0,
-  135.0,
   135.8,
-  137.5,
   137.6,
   138.3,
   138.5,
@@ -515,18 +516,19 @@
   148.5,
   155.4,
   156.6,
-  156.6,
   156.8,
   160.6,
   161.7,
   161.7,
   162.5,
   165.7,
+  165.7,
   165.8,
   167.0,
   167.4,
   169.0,
   175.0,
+  175.7,
   177.4,
   179.1,
   179.3,
@@ -534,7 +536,6 @@
   185.3,
   186.7,
   186.7,
-  190.1,
   190.4,
   191.7,
   192.1,
@@ -551,7 +552,7 @@
   208.2,
   214.2,
   214.2,
-  216.7,
+  217.5,
   221.3,
   223.9,
   224.0,
@@ -577,9 +578,8 @@
   343.3,
   348.3,
   351.5,
-  377.7,
+  352.0,
   377.9,
-  378.0,
   378.5,
   399.2,
   400.0,
@@ -587,6 +587,7 @@
   432.0,
   432.0,
   493.0,
+  540.0,
   574.2,
   582.2,
   1080.0
@@ -603,7 +604,7 @@
     "url": "https://store.shopping.yahoo.co.jp/irisplaza/h311615.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/irisplaza_h311615",
     "review_avg": 4.66,
-    "review_count": 3698,
+    "review_count": 3699,
     "point_rate": 1
    },
    {
@@ -615,8 +616,8 @@
     "unit_price": 60.0,
     "url": "https://store.shopping.yahoo.co.jp/petkan/310789.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/petkan_310789",
-    "review_avg": 4.64,
-    "review_count": 566,
+    "review_avg": 4.65,
+    "review_count": 567,
     "point_rate": 1
    },
    {
@@ -789,6 +790,19 @@
     "point_rate": 1
    },
    {
+    "code": "komenokura_7256005",
+    "name": "水 2リットル 6本 水 2L ミネラルウォーター 2L 6本 みず 天然水 2L 6本 蛍の郷の天然水 軟水 飲料 丸ボトル (代引不可)(D)",
+    "shop": "食福堂",
+    "price": 988,
+    "total": 12000.0,
+    "unit_price": 82.3,
+    "url": "https://store.shopping.yahoo.co.jp/komenokura/7256005.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/komenokura_7256005",
+    "review_avg": 0.0,
+    "review_count": 2,
+    "point_rate": 1
+   },
+   {
     "code": "lifedrinkcompany_ayamizu-2000",
     "name": "水 ミネラルウォーター【 彩水 -あやみず- 】軟水  2L 6本 国産 天然水 防災 備蓄水 非常用 ライフドリンク 2リットル 6本入り ポイント消化 爆買",
     "shop": "LIFEDRINKオンラインストア",
@@ -842,7 +856,7 @@
    },
    {
     "code": "wagonsale_4907652305483-48",
-    "name": "ミネラルウォーター 天然水 軟水 ピュアの森 2L 12本セット 日本製 爆買 ブラックフライデー",
+    "name": "ミネラルウォーター 天然水 軟水 ピュアの森 2L 12本セット 日本製 爆買",
     "shop": "わごんせる",
     "price": 1999,
     "total": 24000.0,
@@ -919,6 +933,19 @@
     "point_rate": 1
    },
    {
+    "code": "petkan_7256006",
+    "name": "水 2リットル 12本 水 2L ミネラルウォーター 2L 12本 みず 天然水 2L 12本 蛍の郷の天然水 軟水  丸ボトル (代引不可)(D) ポイント利用 飲料",
+    "shop": "メガストア Yahoo!店",
+    "price": 2060,
+    "total": 24000.0,
+    "unit_price": 85.8,
+    "url": "https://store.shopping.yahoo.co.jp/petkan/7256006.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/petkan_7256006",
+    "review_avg": 4.71,
+    "review_count": 7,
+    "point_rate": 1
+   },
+   {
     "code": "cliqle_cq-4580360133441",
     "name": "送料無料 1ケース ラベルレス 水 天然水 THE PURE 2000ml 9本 ザ ピュア おしゃれ 北アルプスの天然水 ミネラルウォーター 軟水 国産 2l 2リットル 超PayPay祭",
     "shop": "クリックル",
@@ -955,32 +982,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/cliqle_pure2000water12",
     "review_avg": 4.57,
     "review_count": 236,
-    "point_rate": 1
-   },
-   {
-    "code": "petkan_m310789",
-    "name": "水 2リットル 12本 ミネラルウォーター 2Lミネラルウォーター みず 天然水 2L 送料無料 セット 箱買い バナジウム 富士山の天然水 アイリスオーヤマ",
-    "shop": "メガストア Yahoo!店",
-    "price": 2160,
-    "total": 24000.0,
-    "unit_price": 90.0,
-    "url": "https://store.shopping.yahoo.co.jp/petkan/m310789.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/petkan_m310789",
-    "review_avg": 4.68,
-    "review_count": 85,
-    "point_rate": 1
-   },
-   {
-    "code": "sofort_311547",
-    "name": "水 2リットル 6本 ミネラルウォーター 6本 水 2L 6本 ミネラルウォーター 2L みず 天然水 2L 箱買い バナジウム 富士山の天然水 アイリスオーヤマ 代引き不可",
-    "shop": "家具インテリア館Yahoo!店",
-    "price": 1080,
-    "total": 12000.0,
-    "unit_price": 90.0,
-    "url": "https://store.shopping.yahoo.co.jp/sofort/311547.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/sofort_311547",
-    "review_avg": 4.22,
-    "review_count": 9,
     "point_rate": 1
    }
   ],
@@ -1046,8 +1047,21 @@
     "unit_price": 90.0,
     "url": "https://store.shopping.yahoo.co.jp/cliqle/cq-4965346256022-t.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/cliqle_cq-4965346256022-t",
-    "review_avg": 4.92,
-    "review_count": 13,
+    "review_avg": 4.93,
+    "review_count": 14,
+    "point_rate": 1
+   },
+   {
+    "code": "lifedrinkcompany_ayamizu-500-48",
+    "name": "【12/20までの限定特価】水  500ml×48本 ミネラルウォーター【 彩水 -あやみず- 】軟水 天然水 ペットボトル ラベルレス お水 最短翌日お届け 国産",
+    "shop": "LIFEDRINKオンラインストア",
+    "price": 2200,
+    "total": 24000.0,
+    "unit_price": 91.7,
+    "url": "https://store.shopping.yahoo.co.jp/lifedrinkcompany/ayamizu-500-48.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/lifedrinkcompany_ayamizu-500-48",
+    "review_avg": 4.73,
+    "review_count": 6793,
     "point_rate": 1
    },
    {
@@ -1060,7 +1074,7 @@
     "url": "https://store.shopping.yahoo.co.jp/mizuomoi/4571461293004.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/mizuomoi_4571461293004",
     "review_avg": 4.73,
-    "review_count": 6700,
+    "review_count": 6704,
     "point_rate": 1
    },
    {
@@ -1086,7 +1100,7 @@
     "url": "https://store.shopping.yahoo.co.jp/irisplaza/310999.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/irisplaza_310999",
     "review_avg": 4.65,
-    "review_count": 7940,
+    "review_count": 7947,
     "point_rate": 1
    },
    {
@@ -1104,7 +1118,7 @@
    },
    {
     "code": "izmic-ec_663429-02",
-    "name": "12月28日入荷予定 友桝飲料 蛍の郷の天然水 500ml×24本×2ケース (48本)",
+    "name": "12月25日入荷予定 友桝飲料 蛍の郷の天然水 500ml×24本×2ケース (48本)",
     "shop": "イズミックワールド",
     "price": 2424,
     "total": 24000.0,
@@ -1125,7 +1139,7 @@
     "url": "https://store.shopping.yahoo.co.jp/lifedrinkcompany/ayamizu-500.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/lifedrinkcompany_ayamizu-500",
     "review_avg": 4.7,
-    "review_count": 6022,
+    "review_count": 6023,
     "point_rate": 1
    },
    {
@@ -1255,7 +1269,7 @@
     "url": "https://store.shopping.yahoo.co.jp/jyonetsubatake/1127-c1.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/jyonetsubatake_1127-c1",
     "review_avg": 4.72,
-    "review_count": 1993,
+    "review_count": 1994,
     "point_rate": 2
    },
    {
@@ -1308,19 +1322,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/petkan_7159367",
     "review_avg": 4.57,
     "review_count": 451,
-    "point_rate": 1
-   },
-   {
-    "code": "lifedrinkcompany_ayamizu-500-48",
-    "name": "水  500ml×48本 ミネラルウォーター【 彩水 -あやみず- 】軟水 天然水 ペットボトル ラベルレス お水 最短翌日お届け 国産",
-    "shop": "LIFEDRINKオンラインストア",
-    "price": 2850,
-    "total": 24000.0,
-    "unit_price": 118.8,
-    "url": "https://store.shopping.yahoo.co.jp/lifedrinkcompany/ayamizu-500-48.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/lifedrinkcompany_ayamizu-500-48",
-    "review_avg": 4.73,
-    "review_count": 6789,
     "point_rate": 1
    },
    {
@@ -1387,7 +1388,7 @@
     "url": "https://store.shopping.yahoo.co.jp/irisplaza/h311615.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/irisplaza_h311615",
     "review_avg": 4.66,
-    "review_count": 3698,
+    "review_count": 3699,
     "point_rate": 1
    },
    {
@@ -1399,8 +1400,8 @@
     "unit_price": 60.0,
     "url": "https://store.shopping.yahoo.co.jp/petkan/310789.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/petkan_310789",
-    "review_avg": 4.64,
-    "review_count": 566,
+    "review_avg": 4.65,
+    "review_count": 567,
     "point_rate": 1
    },
    {
@@ -1516,8 +1517,21 @@
     "unit_price": 90.0,
     "url": "https://store.shopping.yahoo.co.jp/cliqle/cq-4965346256022-t.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/cliqle_cq-4965346256022-t",
-    "review_avg": 4.92,
-    "review_count": 13,
+    "review_avg": 4.93,
+    "review_count": 14,
+    "point_rate": 1
+   },
+   {
+    "code": "lifedrinkcompany_ayamizu-500-48",
+    "name": "【12/20までの限定特価】水  500ml×48本 ミネラルウォーター【 彩水 -あやみず- 】軟水 天然水 ペットボトル ラベルレス お水 最短翌日お届け 国産",
+    "shop": "LIFEDRINKオンラインストア",
+    "price": 2200,
+    "total": 24000.0,
+    "unit_price": 91.7,
+    "url": "https://store.shopping.yahoo.co.jp/lifedrinkcompany/ayamizu-500-48.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/lifedrinkcompany_ayamizu-500-48",
+    "review_avg": 4.73,
+    "review_count": 6793,
     "point_rate": 1
    },
    {
@@ -1543,7 +1557,7 @@
     "url": "https://store.shopping.yahoo.co.jp/irisplaza/310999.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/irisplaza_310999",
     "review_avg": 4.65,
-    "review_count": 7940,
+    "review_count": 7947,
     "point_rate": 1
    },
    {
@@ -1557,6 +1571,19 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/irisplaza_h310998",
     "review_avg": 4.58,
     "review_count": 446,
+    "point_rate": 1
+   },
+   {
+    "code": "shopmi_20260915160845-00223",
+    "name": "ミネラルウォーター 2L 水 ラベルレス 伊藤園 磨かれて 澄みきった日本の水 8本 ケース ペットボトル 箱買い ストック 水分補給",
+    "shop": "SHOPみー",
+    "price": 1618,
+    "total": 16000.0,
+    "unit_price": 101.1,
+    "url": "https://store.shopping.yahoo.co.jp/shopmi/20260915160845-00223.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/shopmi_20260915160845-00223",
+    "review_avg": 0.0,
+    "review_count": 0,
     "point_rate": 1
    },
    {
@@ -1582,7 +1609,7 @@
     "url": "https://store.shopping.yahoo.co.jp/lifedrinkcompany/ayamizu-500.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/lifedrinkcompany_ayamizu-500",
     "review_avg": 4.7,
-    "review_count": 6022,
+    "review_count": 6023,
     "point_rate": 1
    },
    {
@@ -1648,19 +1675,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/irisplaza_h310787",
     "review_avg": 4.69,
     "review_count": 1510,
-    "point_rate": 1
-   },
-   {
-    "code": "lifedrinkcompany_ayamizu-500-48",
-    "name": "水  500ml×48本 ミネラルウォーター【 彩水 -あやみず- 】軟水 天然水 ペットボトル ラベルレス お水 最短翌日お届け 国産",
-    "shop": "LIFEDRINKオンラインストア",
-    "price": 2850,
-    "total": 24000.0,
-    "unit_price": 118.8,
-    "url": "https://store.shopping.yahoo.co.jp/lifedrinkcompany/ayamizu-500-48.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/lifedrinkcompany_ayamizu-500-48",
-    "review_avg": 4.73,
-    "review_count": 6789,
     "point_rate": 1
    },
    {
@@ -1740,19 +1754,6 @@
     "review_avg": 4.79,
     "review_count": 206,
     "point_rate": 10
-   },
-   {
-    "code": "bestexcel_310999",
-    "name": "水 天然水 500ml 48本 国産 ミネラルウォーター ラベルレス アイリスオーヤマ まとめ買い おすすめ 送料無料 バナジウム",
-    "shop": "快適ホームライフ Yahoo!店",
-    "price": 2980,
-    "total": 24000.0,
-    "unit_price": 124.2,
-    "url": "https://store.shopping.yahoo.co.jp/bestexcel/310999.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/bestexcel_310999",
-    "review_avg": 4.77,
-    "review_count": 71,
-    "point_rate": 1
    },
    {
     "code": "gardenliving-y_m311136",
@@ -1874,6 +1875,19 @@
     "point_rate": 1
    },
    {
+    "code": "komenokura_7256005",
+    "name": "水 2リットル 6本 水 2L ミネラルウォーター 2L 6本 みず 天然水 2L 6本 蛍の郷の天然水 軟水 飲料 丸ボトル (代引不可)(D)",
+    "shop": "食福堂",
+    "price": 988,
+    "total": 12000.0,
+    "unit_price": 82.3,
+    "url": "https://store.shopping.yahoo.co.jp/komenokura/7256005.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/komenokura_7256005",
+    "review_avg": 0.0,
+    "review_count": 2,
+    "point_rate": 1
+   },
+   {
     "code": "lifedrinkcompany_ayamizu-2000",
     "name": "水 ミネラルウォーター【 彩水 -あやみず- 】軟水  2L 6本 国産 天然水 防災 備蓄水 非常用 ライフドリンク 2リットル 6本入り ポイント消化 爆買",
     "shop": "LIFEDRINKオンラインストア",
@@ -1888,7 +1902,7 @@
    },
    {
     "code": "wagonsale_4907652305483-48",
-    "name": "ミネラルウォーター 天然水 軟水 ピュアの森 2L 12本セット 日本製 爆買 ブラックフライデー",
+    "name": "ミネラルウォーター 天然水 軟水 ピュアの森 2L 12本セット 日本製 爆買",
     "shop": "わごんせる",
     "price": 1999,
     "total": 24000.0,
@@ -1897,6 +1911,19 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/wagonsale_4907652305483-48",
     "review_avg": 4.4,
     "review_count": 775,
+    "point_rate": 1
+   },
+   {
+    "code": "petkan_7256006",
+    "name": "水 2リットル 12本 水 2L ミネラルウォーター 2L 12本 みず 天然水 2L 12本 蛍の郷の天然水 軟水  丸ボトル (代引不可)(D) ポイント利用 飲料",
+    "shop": "メガストア Yahoo!店",
+    "price": 2060,
+    "total": 24000.0,
+    "unit_price": 85.8,
+    "url": "https://store.shopping.yahoo.co.jp/petkan/7256006.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/petkan_7256006",
+    "review_avg": 4.71,
+    "review_count": 7,
     "point_rate": 1
    },
    {
@@ -1960,8 +1987,21 @@
     "unit_price": 90.0,
     "url": "https://store.shopping.yahoo.co.jp/cliqle/cq-4965346256022-t.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/cliqle_cq-4965346256022-t",
-    "review_avg": 4.92,
-    "review_count": 13,
+    "review_avg": 4.93,
+    "review_count": 14,
+    "point_rate": 1
+   },
+   {
+    "code": "lifedrinkcompany_ayamizu-500-48",
+    "name": "【12/20までの限定特価】水  500ml×48本 ミネラルウォーター【 彩水 -あやみず- 】軟水 天然水 ペットボトル ラベルレス お水 最短翌日お届け 国産",
+    "shop": "LIFEDRINKオンラインストア",
+    "price": 2200,
+    "total": 24000.0,
+    "unit_price": 91.7,
+    "url": "https://store.shopping.yahoo.co.jp/lifedrinkcompany/ayamizu-500-48.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/lifedrinkcompany_ayamizu-500-48",
+    "review_avg": 4.73,
+    "review_count": 6793,
     "point_rate": 1
    },
    {
@@ -2017,6 +2057,19 @@
     "point_rate": 1
    },
    {
+    "code": "mizuomoi_14021140003",
+    "name": "＼New！／水想い 6年長期保存水 2L×9本 天然水 ミネラルウォーター 軟水 防災 備蓄 保存水 災害対策 国産 ローリングストック 防災グッズ 非常時",
+    "shop": "水想い 公式ストア",
+    "price": 1785,
+    "total": 18000.0,
+    "unit_price": 99.2,
+    "url": "https://store.shopping.yahoo.co.jp/mizuomoi/14021140003.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/mizuomoi_14021140003",
+    "review_avg": 4.73,
+    "review_count": 142,
+    "point_rate": 1
+   },
+   {
     "code": "lifedrinkcompany_ayamizu-500",
     "name": "【期間限定10%OFFクーポン】水 ミネラルウォーター【 彩水 -あやみず- 】軟水  500ml×24本 国産 天然水 ペットボトル ポイント消化 ライフドリンク ラベルレス",
     "shop": "LIFEDRINKオンラインストア",
@@ -2026,7 +2079,7 @@
     "url": "https://store.shopping.yahoo.co.jp/lifedrinkcompany/ayamizu-500.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/lifedrinkcompany_ayamizu-500",
     "review_avg": 4.7,
-    "review_count": 6022,
+    "review_count": 6023,
     "point_rate": 1
    },
    {
@@ -2105,58 +2158,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/2910jp_020-2set",
     "review_avg": 4.76,
     "review_count": 235,
-    "point_rate": 1
-   },
-   {
-    "code": "jyonetsubatake_1127-c1",
-    "name": "(ポイント2倍) 水 ミネラルウォーター 500ml 24本 ペットボトル LDC 国産 栃木 静岡 自然の恵み天然水 軟水",
-    "shop": "情熱畑 Yahoo!店",
-    "price": 1380,
-    "total": 12000.0,
-    "unit_price": 115.0,
-    "url": "https://store.shopping.yahoo.co.jp/jyonetsubatake/1127-c1.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/jyonetsubatake_1127-c1",
-    "review_avg": 4.72,
-    "review_count": 1993,
-    "point_rate": 2
-   },
-   {
-    "code": "2910jp_0200",
-    "name": "水 霧島福寿天然水 20リットル 1箱 シリカ75mg/L シリカ水 軟水 ミネラルウォーター 天然水 20l バッグインボックス コック付 霧島シリカ水",
-    "shop": "福寿鉱泉販売所",
-    "price": 2300,
-    "total": 20000.0,
-    "unit_price": 115.0,
-    "url": "https://store.shopping.yahoo.co.jp/2910jp/0200.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/2910jp_0200",
-    "review_avg": 4.73,
-    "review_count": 132,
-    "point_rate": 1
-   },
-   {
-    "code": "lifedrinkcompany_ayamizu-500-48",
-    "name": "水  500ml×48本 ミネラルウォーター【 彩水 -あやみず- 】軟水 天然水 ペットボトル ラベルレス お水 最短翌日お届け 国産",
-    "shop": "LIFEDRINKオンラインストア",
-    "price": 2850,
-    "total": 24000.0,
-    "unit_price": 118.8,
-    "url": "https://store.shopping.yahoo.co.jp/lifedrinkcompany/ayamizu-500-48.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/lifedrinkcompany_ayamizu-500-48",
-    "review_avg": 4.73,
-    "review_count": 6789,
-    "point_rate": 1
-   },
-   {
-    "code": "akol2_r-140",
-    "name": "ミネラルウォーター 天海の水 軟水 2L 12本 送料無料 赤穂化成 室戸海洋深層水 高知 料理 赤ちゃん 備蓄 防災飲料 ローリングストック 放射能検査済",
-    "shop": "海洋深層水のアコール",
-    "price": 2990,
-    "total": 24000.0,
-    "unit_price": 124.6,
-    "url": "https://store.shopping.yahoo.co.jp/akol2/r-140.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/akol2_r-140",
-    "review_avg": 4.67,
-    "review_count": 61,
     "point_rate": 1
    }
   ]

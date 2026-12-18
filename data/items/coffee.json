@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T05:55:21.773509+09:00",
+ "updated": "2026-12-19T05:53:21.370091+09:00",
  "marketplace": "Yahoo!ショッピング",
- "pool_size": 138,
+ "pool_size": 135,
  "items": [
   {
    "code": "cafe_8005",
@@ -12,8 +12,8 @@
    "unit_price": 1990.0,
    "url": "https://store.shopping.yahoo.co.jp/cafe/8005.html",
    "image": "https://item-shopping.c.yimg.jp/i/g/cafe_8005",
-   "review_avg": 4.48,
-   "review_count": 54,
+   "review_avg": 4.49,
+   "review_count": 55,
    "point_rate": 1
   },
   {
@@ -442,20 +442,20 @@
   3312.0,
   3321.3,
   3332.7,
-  3335.0,
   3360.0,
   3360.0,
   3386.0,
   3390.0,
   3408.0,
   3432.0,
+  3433.0,
   3445.0,
   3450.0,
   3463.5,
   3470.0,
   3490.0,
+  3500.0,
   3504.5,
-  3513.2,
   3584.0,
   3585.0,
   3599.0,
@@ -469,7 +469,7 @@
   3796.9,
   3804.9,
   3840.0,
-  3845.0,
+  3843.6,
   3861.2,
   3861.7,
   3866.0,
@@ -491,7 +491,6 @@
   4622.2,
   4666.7,
   4761.0,
-  4849.3,
   4860.0,
   4932.0,
   4957.0,
@@ -506,12 +505,9 @@
   5400.0,
   5610.0,
   5800.0,
+  5901.6,
   5920.0,
   5986.7,
-  6027.7,
-  6027.7,
-  6084.5,
-  6120.0,
   6153.8,
   6230.0,
   6272.5,
@@ -522,15 +518,16 @@
   6800.0,
   6966.0,
   7180.0,
+  7182.0,
+  7182.0,
   7257.0,
   7320.0,
   7350.0,
   7990.0,
-  8100.0,
   8113.3,
-  8470.0,
   8640.0,
   10566.0,
+  11444.0,
   12030.0,
   12956.0
  ],
@@ -597,8 +594,8 @@
     "unit_price": 3000.0,
     "url": "https://store.shopping.yahoo.co.jp/gaudi-bakery/coffee-090-1kg.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/gaudi-bakery_coffee-090-1kg",
-    "review_avg": 4.25,
-    "review_count": 77,
+    "review_avg": 4.26,
+    "review_count": 78,
     "point_rate": 1
    },
    {
@@ -625,19 +622,6 @@
     "image": "https://item-shopping.c.yimg.jp/i/g/fujitacoffee_coffee-0126-3",
     "review_avg": 4.46,
     "review_count": 332,
-    "point_rate": 1
-   },
-   {
-    "code": "soukaidrink_4969625210828",
-    "name": "セイコー珈琲 ホテル・レストラン用コーヒー 豆 ( 1kg )",
-    "shop": "爽快ドリンク専門店",
-    "price": 3335,
-    "total": 1000.0,
-    "unit_price": 3335.0,
-    "url": "https://store.shopping.yahoo.co.jp/soukaidrink/4969625210828.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/soukaidrink_4969625210828",
-    "review_avg": 0.0,
-    "review_count": 2,
     "point_rate": 1
    },
    {
@@ -691,19 +675,6 @@
     "review_avg": 4.53,
     "review_count": 329,
     "point_rate": 2
-   },
-   {
-    "code": "classicalcoffee_100230",
-    "name": "コーヒー豆  スペシャル エスプレッソ ブレンドコーヒー豆 2lb/908g 豆のまま",
-    "shop": "CLASSICAL COFFEE ROASTER",
-    "price": 3190,
-    "total": 908.0,
-    "unit_price": 3513.2,
-    "url": "https://store.shopping.yahoo.co.jp/classicalcoffee/100230.html",
-    "image": "https://item-shopping.c.yimg.jp/i/g/classicalcoffee_100230",
-    "review_avg": 4.62,
-    "review_count": 1053,
-    "point_rate": 1
    },
    {
     "code": "gourmetcoffee_2630-10a",
@@ -784,6 +755,19 @@
     "point_rate": 1
    },
    {
+    "code": "classicalcoffee_100230",
+    "name": "コーヒー豆  スペシャル エスプレッソ ブレンドコーヒー豆 2lb/908g 豆のまま",
+    "shop": "CLASSICAL COFFEE ROASTER",
+    "price": 3490,
+    "total": 908.0,
+    "unit_price": 3843.6,
+    "url": "https://store.shopping.yahoo.co.jp/classicalcoffee/100230.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/classicalcoffee_100230",
+    "review_avg": 4.62,
+    "review_count": 1053,
+    "point_rate": 1
+   },
+   {
     "code": "gourmetcoffee_3544a",
     "name": "THEファイブ福袋ミニ(200g×5袋)/珈琲豆",
     "shop": "グルメコーヒー豆専門!加藤珈琲店",
@@ -845,7 +829,7 @@
     "url": "https://store.shopping.yahoo.co.jp/cafegokochi/fbt-1k.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/cafegokochi_fbt-1k",
     "review_avg": 4.66,
-    "review_count": 106,
+    "review_count": 107,
     "point_rate": 1
    },
    {
@@ -925,6 +909,19 @@
     "review_avg": 4.78,
     "review_count": 18,
     "point_rate": 2
+   },
+   {
+    "code": "sumi-takayama_rahman-baisen1kg",
+    "name": "コーヒー豆 トラジャ 1kg  炭火焙煎豆 ラマン農園 シングルオリジン インドネシア スラウェシ島 スマトラ式 高品質 単一農園 高地栽培 直輸入 自宅用 業務用",
+    "shop": "炭とコーヒーのたかやま",
+    "price": 4980,
+    "total": 1000.0,
+    "unit_price": 4980.0,
+    "url": "https://store.shopping.yahoo.co.jp/sumi-takayama/rahman-baisen1kg.html",
+    "image": "https://item-shopping.c.yimg.jp/i/g/sumi-takayama_rahman-baisen1kg",
+    "review_avg": 0.0,
+    "review_count": 0,
+    "point_rate": 1
    }
   ],
   "ground": [
@@ -937,8 +934,8 @@
     "unit_price": 1990.0,
     "url": "https://store.shopping.yahoo.co.jp/cafe/8005.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/cafe_8005",
-    "review_avg": 4.48,
-    "review_count": 54,
+    "review_avg": 4.49,
+    "review_count": 55,
     "point_rate": 1
    },
    {
@@ -1329,8 +1326,8 @@
     "unit_price": 1990.0,
     "url": "https://store.shopping.yahoo.co.jp/cafe/8005.html",
     "image": "https://item-shopping.c.yimg.jp/i/g/cafe_8005",
-    "review_avg": 4.48,
-    "review_count": 54,
+    "review_avg": 4.49,
+    "review_count": 55,
     "point_rate": 1
    },
    {
