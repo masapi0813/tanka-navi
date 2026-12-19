@@ -1,0 +1,36 @@
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from ig_build import make_post, pick_category  # noqa: E402
+
+CAT = {"slug": "rice", "name": "お米", "unit": "weight", "guide": "選び方の説明。"}
+
+
+def data(n):
+    items = [{"name": f"米{i}", "shop": "店", "total": 10000, "price": 4000 + i * 100,
+              "unit_price": 400 + i * 10} for i in range(n)]
+    return {"updated": "2026-12-19T05:30:00+09:00", "items": items,
+            "all_unit_prices": [x["unit_price"] for x in items]}
+
+
+def test_post_has_pr_and_real_numbers():
+    post = make_post(CAT, data(10), dt.date(2026, 12, 19))
+    assert post["caption"].startswith("【PR】")
+    assert "400円/kg" in post["caption"]
+    assert len(post["slides"]) == 5
+    assert all('class="pr"' in s for s in post["slides"])
+    assert all("{" not in s.split("<style>")[1].split("</style>")[1] for s in post["slides"])
+
+
+def test_no_post_without_enough_data():
+    assert make_post(CAT, data(3), dt.date(2026, 12, 19)) is None
+
+
+def test_rotation_changes_daily():
+    cats = json.loads((ROOT / "config/categories.json").read_text(encoding="utf-8"))["categories"]
+    d = dt.date(2026, 12, 19)
+    assert pick_category(cats, d) != pick_category(cats, d + dt.timedelta(days=1))

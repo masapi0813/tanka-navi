@@ -1,0 +1,38 @@
+name: Instagramに投稿
+
+on:
+  schedule:
+    - cron: "7 10 * * *"  # 毎日 19:07（日本時間）。画像は朝5時台の更新で公開済み
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 投稿する
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          SITE_URL: https://masapi0813.github.io/tanka-navi
+        run: python scripts/ig_publish.py
+      - name: 投稿記録をコミット
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ig_posted.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Instagram 投稿記録を更新"
+            git pull --rebase origin main
+            git push
+          fi

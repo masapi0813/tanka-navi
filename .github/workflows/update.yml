@@ -54,6 +54,11 @@ jobs:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: python scripts/build.py
 
+      - name: Instagram 用の投稿を作る
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: python scripts/ig_build.py
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -63,6 +68,11 @@ jobs:
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
           node scripts/check_site.mjs
+
+      - name: Instagram 用の画像を JPEG にする
+        run: |
+          sudo apt-get install -y -q fonts-noto-cjk >/dev/null
+          node scripts/ig_render.mjs
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

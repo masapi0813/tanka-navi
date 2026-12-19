@@ -37,3 +37,15 @@ python -m pytest -q          # テスト
 python scripts/build.py      # サイト生成（site/）
 npm install && node scripts/check_site.mjs --screenshots shots   # 表示チェック
 ```
+
+## Instagram の自動投稿
+
+毎朝のサイト更新で、その日のデータからカルーセル投稿（画像5枚とキャプション）を作り、`/ig/latest.json` として公開します。
+毎日19:07（日本時間）に「Instagramに投稿」ワークフローが、これを Instagram に投稿します。
+
+運営者の準備（1回だけ）:
+1. Instagram のアカウントをプロアカウント（クリエイターまたはビジネス）にする。プロフィールのリンクに `https://masapi0813.github.io/tanka-navi/` を入れる。
+2. [Meta for Developers](https://developers.facebook.com/) でアプリを作り、Instagram API（Instagramログイン）の設定画面で自分のアカウントを追加して、アクセストークンを発行する。
+3. GitHub の Secrets に `IG_USER_ID`（InstagramのユーザーID）と `IG_ACCESS_TOKEN`（アクセストークン）を登録する。
+
+アクセストークンには有効期限（長期トークンで約60日）があります。[要確認] 期限が切れたら投稿が失敗するので、発行し直して Secrets を更新してください。

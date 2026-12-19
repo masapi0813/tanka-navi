@@ -1,0 +1,84 @@
+"""公開済みの site/ig/latest.json を読み、Instagram にカルーセル投稿する（公式API）。
+
+環境変数: IG_USER_ID, IG_ACCESS_TOKEN（GitHub Secrets。値は表示しない）, SITE_URL
+未設定なら何もしない。同じ日付は二度投稿しない（data/ig_posted.json に記録）。
+
+[要確認] API の仕様（ホスト・バージョン・パラメータ）は、開発中に Meta の公式ドキュメントを
+直接読めなかったため、初回の実行結果で確認する。手順は「Instagram API with Instagram Login」の
+コンテンツ公開（子コンテナ作成 → カルーセルコンテナ作成 → 処理完了を待つ → media_publish）。
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+POSTED = ROOT / "data/ig_posted.json"
+API = "https://graph.instagram.com/" + os.environ.get("IG_API_VERSION", "v23.0")
+
+
+def _call(method: str, path: str, params: dict) -> dict:
+    token = os.environ["IG_ACCESS_TOKEN"]
+    data = urllib.parse.urlencode({**params, "access_token": token}).encode()
+    url = f"{API}/{path}"
+    if method == "GET":
+        req = urllib.request.Request(url + "?" + data.decode())
+    else:
+        req = urllib.request.Request(url, data=data, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace").replace(token, "***")[:500]
+        raise RuntimeError(f"Instagram API {e.code} ({path.split('/')[-1]}): {detail}") from None
+
+
+def _wait_finished(container_id: str) -> None:
+    for _ in range(30):
+        status = _call("GET", container_id, {"fields": "status_code"}).get("status_code")
+        if status == "FINISHED":
+            return
+        if status in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"コンテナの処理に失敗しました: {status}")
+        time.sleep(10)
+    raise RuntimeError("コンテナの処理が時間内に終わりませんでした")
+
+
+def main() -> int:
+    if not (os.environ.get("IG_USER_ID") and os.environ.get("IG_ACCESS_TOKEN")):
+        print("::warning::IG_USER_ID / IG_ACCESS_TOKEN が未設定のため、Instagramへの投稿をスキップしました")
+        return 0
+    base = os.environ.get("SITE_URL", "").rstrip("/")
+    with urllib.request.urlopen(f"{base}/ig/latest.json?t={int(time.time())}", timeout=30) as r:
+        meta = json.load(r)
+    posted = json.loads(POSTED.read_text(encoding="utf-8")) if POSTED.exists() else {}
+    if meta["date"] in posted:
+        print(f"instagram: {meta['date']} は投稿済みのためスキップ")
+        return 0
+
+    user = os.environ["IG_USER_ID"]
+    children = []
+    for url in meta["images"]:
+        children.append(_call("POST", f"{user}/media", {"image_url": url, "is_carousel_item": "true"})["id"])
+        time.sleep(2)
+    for c in children:
+        _wait_finished(c)
+    carousel = _call("POST", f"{user}/media",
+                     {"media_type": "CAROUSEL", "children": ",".join(children), "caption": meta["caption"]})["id"]
+    _wait_finished(carousel)
+    media_id = _call("POST", f"{user}/media_publish", {"creation_id": carousel})["id"]
+
+    posted[meta["date"]] = {"category": meta["category"], "media_id": media_id}
+    POSTED.write_text(json.dumps(posted, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"instagram: {meta['date']} {meta['category']} を投稿しました（{len(children)}枚）")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
