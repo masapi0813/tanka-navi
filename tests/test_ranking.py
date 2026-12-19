@@ -83,3 +83,17 @@ def test_outlier_check_can_be_disabled():
     raw.append(item("x", "米 10kg", 800))
     ranked, _ = build_ranking(cat, raw)
     assert ranked[0]["code"] == "x"
+
+
+def test_select_sub_review_rankings():
+    ranked = [  # 単価の安い順に並んでいる前提
+        {"name": "米 5kg", "total": 5000, "unit_price": 600, "review_avg": 3.9, "review_count": 500},
+        {"name": "米 5kg", "total": 5000, "unit_price": 700, "review_avg": 4.5, "review_count": 40},
+        {"name": "米 5kg", "total": 5000, "unit_price": 800, "review_avg": 4.6, "review_count": 10},
+        {"name": "米 5kg", "total": 5000, "unit_price": 900, "review_avg": 4.3, "review_count": 40},
+    ]
+    toprated = select_sub(ranked, {"min_review_avg": 4.2, "min_review_count": 30})
+    assert [x["unit_price"] for x in toprated] == [700, 900]
+    popular = select_sub(ranked, {"sort": "review_count"})
+    # 件数の多い順。同数（40件）は単価の安い順のまま
+    assert [x["unit_price"] for x in popular] == [600, 700, 900, 800]

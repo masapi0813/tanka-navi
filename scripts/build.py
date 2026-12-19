@@ -37,7 +37,8 @@ MARKETS = {
         "credit": '<a href="https://webservice.rakuten.co.jp/" target="_blank" rel="noopener">Supported by Rakuten Developers</a>',
     },
 }
-M = MARKETS["yahoo"]  # main() で設定に合わせて差し替える  # これ未満のサブページは薄いページになるので出さない
+NAV: list = []
+M = MARKETS["yahoo"]  # main() で設定に合わせて差し替える
 
 e = html.escape
 
@@ -137,7 +138,8 @@ def layout(site: dict, title: str, body: str, path: str, description: str, jsonl
 </main>
 <footer class="site-footer">
   <p>価格・在庫・ポイント倍率は更新時点のものです。購入前に必ず販売ページでご確認ください。</p>
-  <p><a href="{rel}about/">運営者情報・免責事項</a> ／ <a href="{rel}privacy/">プライバシーポリシー</a></p>
+  <nav class="foot-cats" aria-label="カテゴリ">{"".join(f'<a href="{rel}{slug}/">{e(name)}</a>' for name, slug in NAV)}</nav>
+  <p><a href="{rel}sitemap/">サイトマップ</a> ／ <a href="{rel}about/">運営者情報・免責事項</a> ／ <a href="{rel}privacy/">プライバシーポリシー</a></p>
 </footer>
 <div class="credit">{M['credit']}</div>
 </body>
@@ -145,7 +147,7 @@ def layout(site: dict, title: str, body: str, path: str, description: str, jsonl
 """
 
 
-def item_rows(items: list[dict], unit: str) -> str:
+def item_rows(items: list[dict], unit: str, median: float | None = None) -> str:
     u, _ = UNIT_LABEL[unit]
     rows = []
     for i, it in enumerate(items, 1):
@@ -166,6 +168,7 @@ def item_rows(items: list[dict], unit: str) -> str:
   </div>
   <div class="price">
     <div class="unit"><strong>{it['unit_price']:,.0f}円</strong><span>/{u}</span></div>
+    {badge(it['unit_price'], median)}
     <div class="muted">{it['price']:,}円 ・ {fmt_total(it['total'], unit)}</div>
     <a class="btn" href="{e(it['url'])}" target="_blank" rel="nofollow sponsored noopener">{M['button']}</a>
   </div>
@@ -174,12 +177,19 @@ def item_rows(items: list[dict], unit: str) -> str:
     return "\n".join(rows)
 
 
+def badge(price: float, median: float | None) -> str:
+    """カテゴリ全体の単価の中央値と比べた割合（データから計算した事実だけを表示）。"""
+    if not median or price >= median:
+        return ""
+    return f'<div class="off">中央値より{(1 - price / median) * 100:.0f}%安い</div>'
+
+
 def summary_sentence(label: str, items: list[dict], prices: list[float], unit: str) -> str:
     """データから毎日変わる要約文を作る（ページごとに固有の本文になる）。"""
     if not items:
         return ""
     u, per = UNIT_LABEL[unit]
-    top = items[0]
+    top = min(items, key=lambda x: x["unit_price"])
     s = (
         f"本日の{e(label)}の最安は<strong>{per}{top['unit_price']:,.0f}円</strong>"
         f"（{e(top['shop'])}・{fmt_total(top['total'], unit)} {top['price']:,}円）です。"
@@ -250,6 +260,10 @@ def main() -> None:
 
     cards = []
     pages: list[str] = []
+    global NAV
+    NAV = [(c["name"], c["slug"]) for c in config["categories"]]
+    sitemap_groups = []
+    pool_total = 0
     for cat in config["categories"]:
         data = load(ROOT / f"data/items/{cat['slug']}.json", {"updated": None, "items": [], "sub": {}})
         items = data["items"]
@@ -259,9 +273,15 @@ def main() -> None:
         cat_path = f"/{cat['slug']}/"
 
         # 条件別ページ（十分な商品数があるものだけ）
+        median = statistics.median(data["all_unit_prices"]) if len(data.get("all_unit_prices", [])) >= 5 else None
         live_subs = [
-            s for s in cat.get("subpages", []) if len(data.get("sub", {}).get(s["slug"], [])) >= MIN_ITEMS_FOR_PAGE
+            s for s in site.get("rankings", []) + cat.get("subpages", [])
+            if len(data.get("sub", {}).get(s["slug"], [])) >= MIN_ITEMS_FOR_PAGE
         ]
+        others = "".join(
+            f'<a class="chip" href="{{up}}{c["slug"]}/">{e(c["name"])}</a>' for c in config["categories"] if c is not cat
+        )
+        related = f'<nav class="chips related" aria-label="ほかのカテゴリ"><span class="muted small">ほかのカテゴリ:</span>{others}</nav>' 
 
         def sub_nav(current: str | None) -> str:
             if not live_subs:
@@ -285,21 +305,31 @@ def main() -> None:
             label = f"{cat['name']} {s['name']}"
             path = f"{cat_path}{s['slug']}/"
             hist = history.get(f"{cat['slug']}/{s['slug']}", {})
-            title = f"{label}の{per}最安ランキング【毎日更新】｜{site['name']}"
+            low = min(x["unit_price"] for x in sitems)
+            heading = s.get("heading", "単価の安い順")
+            if s.get("sort"):
+                title = f"{label}ランキング（{per}の価格つき）【毎日更新】｜{site['name']}"
+                h1 = f"{label}ランキング"
+            else:
+                title = f"{label}の{per}最安ランキング【毎日更新】｜{site['name']}"
+                h1 = f"{label}の{per}価格ランキング"
             desc = (
-                f"{M['name']}の{label}を{per}の価格で比較。本日の最安は{per}{sitems[0]['unit_price']:,.0f}円。"
-                f"送料無料の商品だけを単価の安い順に毎日自動更新しています。"
+                f"{M['name']}の{label}を{per}の価格つきで比較（{heading}）。この中の最安は{per}{low:,.0f}円。"
+                f"送料無料の商品だけを毎日自動更新しています。"
             )
+            note = f'<p>{e(s["note"])}</p>' if s.get("note") else ""
             body = f"""
 <nav class="crumb"><a href="../../">トップ</a> › <a href="../">{e(cat['name'])}</a> › {e(s['name'])}</nav>
-<h1>{e(label)}の{per}価格ランキング</h1>
+<h1>{e(h1)}</h1>
 {updated_html}
 {summary_sentence(label, sitems, [x['unit_price'] for x in sitems], cat['unit'])}
+{note}
 {sub_nav(s['slug'])}
-<section><h2>{e(label)} 単価の安い順</h2><ol class="items">{item_rows(sitems, cat['unit'])}</ol></section>
+<section><h2>{e(label)} {e(heading)}</h2><ol class="items">{item_rows(sitems, cat['unit'], median)}</ol></section>
 <section class="trend"><h2>{e(label)}の最安単価の推移</h2><p>{trend_sentence(hist, u)}</p>{sparkline(hist)}</section>
 <section class="guide"><h2>{e(cat['name'])}の選び方</h2><p>{e(cat['guide'])}</p></section>
-<p class="method">※ 送料無料の商品のみを対象に、商品名から容量を読み取って{per}の価格を計算しています。容量が読み取れない商品や「選べる」商品は除外しています。</p>
+<p class="method">※ 送料無料の商品のみを対象に、商品名から容量を読み取って{per}の価格を計算しています。容量が読み取れない商品や「選べる」商品は除外しています。「中央値より○%安い」は、{e(cat['name'])}全体で比較した商品の単価の中央値との比較です。</p>
+{related.replace("{up}", "../../")}
 """
             jsonld = [
                 ld_breadcrumb([("トップ", "/"), (cat["name"], cat_path), (s["name"], path)], base),
@@ -310,7 +340,7 @@ def main() -> None:
         title = f"{cat['name']}の{per}価格ランキング【毎日更新】｜{site['name']}"
         hist = history.get(cat["slug"], {})
         if items:
-            listing = f'<ol class="items">{item_rows(items, cat["unit"])}</ol>'
+            listing = f'<ol class="items">{item_rows(items, cat["unit"], median)}</ol>'
         else:
             listing = '<p class="empty">データを準備中です。次回の自動更新をお待ちください。</p>'
         body = f"""
@@ -318,12 +348,13 @@ def main() -> None:
 <h1>{e(cat['name'])}の{per}価格ランキング</h1>
 {updated_html}
 {summary_sentence(cat['name'], items, data.get('all_unit_prices', []), cat['unit'])}
-<p>{M['name']}で販売中の{e(cat['name'])}を、<strong>送料無料の商品</strong>に絞って{per}の価格が安い順に並べています。</p>
 {sub_nav(None)}
 <section><h2>ランキング</h2>{listing}</section>
 <section class="trend"><h2>最安単価の推移</h2><p>{trend_sentence(hist, u)}</p>{sparkline(hist)}</section>
 <section class="guide"><h2>{e(cat['name'])}の選び方</h2><p>{e(cat['guide'])}</p></section>
-<p class="method">※ 商品名から容量を自動で読み取って計算しているため、容量を判別できない商品や「選べる」タイプの商品は対象外です。</p>
+<p class="method">{M['name']}で販売中の{e(cat['name'])}を、送料無料の商品に絞って{per}の価格が安い順に並べています。</p>
+<p class="method">※ 商品名から容量を自動で読み取って計算しているため、容量を判別できない商品や「選べる」タイプの商品は対象外です。「中央値より○%安い」は、比較した全商品の単価の中央値との比較です。</p>
+{related.replace("{up}", "../")}
 """
         desc = f"{M['name']}の{cat['name']}を{per}の価格で比較。送料無料の商品を単価の安い順に毎日自動更新。"
         jsonld = [ld_breadcrumb([("トップ", "/"), (cat["name"], cat_path)], base)]
@@ -331,10 +362,19 @@ def main() -> None:
             jsonld.append(ld_itemlist(items, base, cat_path))
         write(cat_path, layout(site, title, body, cat_path, desc, jsonld))
 
+        pool_total += data.get("pool_size", 0)
+        sitemap_groups.append(
+            f'<h2><a href="../{cat["slug"]}/">{e(cat["name"])}</a></h2><ul class="sitemap">'
+            + "".join(f'<li><a href="../{cat["slug"]}/{x["slug"]}/">{e(cat["name"])} {e(x["name"])}</a></li>' for x in live_subs)
+            + "</ul>"
+        )
         top = items[0] if items else None
         best = (
-            f'<p class="best">最安 <strong>{top["unit_price"]:,.0f}円</strong>/{u}</p>'
-            f'<p class="muted small">{e(top["name"][:40])}…</p>'
+            f'<a class="card-img" href="{cat["slug"]}/">'
+            + (f'<img src="{e(top["image"])}" alt="" loading="lazy" width="96" height="96">' if top["image"] else "")
+            + f'<span><span class="muted small">本日の単価No.1</span><br><strong class="best">{top["unit_price"]:,.0f}円</strong>/{u}'
+            + (f'<br>{badge(top["unit_price"], median)}' if median else "")
+            + f'</span></a><p class="muted small clamp">{e(top["name"][:60])}</p>'
             if top
             else '<p class="muted">準備中</p>'
         )
@@ -351,7 +391,9 @@ def main() -> None:
   <p>同じ商品でも、容量やセット数が違うと本当に安いのはどれか分かりにくいもの。
   {e(site['name'])}は{M['name']}の商品を<strong>1kgあたり・1Lあたりの価格</strong>に換算し、送料無料の商品だけで毎日ランキングにしています。</p>
 </section>
+{f'<p class="stat">{len(cards)}カテゴリ・送料無料の{pool_total:,}商品を毎日比較しています。</p>' if pool_total else ""}
 <div class="cards">{''.join(cards)}</div>
+<p class="more-links"><a href="sitemap/">すべてのランキング一覧（サイトマップ）→</a></p>
 """
     web = {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], **({"url": base + "/"} if base else {})}
     write("/", layout(site, f"{site['name']}｜{site['tagline']}", index_body, "/", site["tagline"], [web]))
@@ -374,6 +416,12 @@ def main() -> None:
 <p>当サイト自体は、お問い合わせなどで個人情報を収集していません。</p>""",
         ),
     }
+    static_pages["sitemap"] = (
+        "サイトマップ（ランキング一覧）",
+        "<h1>サイトマップ（ランキング一覧）</h1>" + "".join(sitemap_groups)
+        + '<h2>このサイトについて</h2><ul class="sitemap"><li><a href="../about/">運営者情報・免責事項</a></li>'
+        '<li><a href="../privacy/">プライバシーポリシー</a></li></ul>',
+    )
     for slug, (title, body) in static_pages.items():
         path = f"/{slug}/"
         write(path, layout(site, f"{title}｜{site['name']}", body, path, title))

@@ -71,3 +71,32 @@ h2 { font-size: 1.15rem; margin: 1.6em 0 .6em; padding-bottom: 4px; border-botto
 .sublinks { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .8rem; }
 
 .credit { text-align: center; padding: 0 16px 32px; }
+
+/* 中央値との比較バッジ */
+.off { display: inline-block; margin-top: 2px; font-size: .75rem; font-weight: 700; color: #0a7a3d;
+  background: #e8f6ee; border-radius: 6px; padding: 1px 8px; }
+@media (prefers-color-scheme: dark) { .off { color: #7fe0a8; background: #173326; } }
+/* 1位を目立たせる */
+.item:first-child { border: 2px solid var(--accent); box-shadow: 0 4px 14px rgba(191,0,0,.08); }
+.item:first-child .rank::after { content: "位"; font-size: .7rem; }
+/* トップのカテゴリカード（画像つき） */
+.card-img { display: flex; gap: 12px; align-items: center; text-decoration: none; margin: 6px 0; }
+.card-img img { width: 96px; height: 96px; object-fit: contain; background: #fff; border-radius: 10px;
+  border: 1px solid var(--line); flex: none; }
+.card .best { font-size: 1.5rem; color: var(--accent); }
+.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+.stat { font-weight: 600; }
+.more-links { text-align: center; margin-top: 20px; }
+.more-links a { color: var(--accent); }
+.related { margin-top: 28px; align-items: center; }
+.foot-cats { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 8px; }
+.sitemap { columns: 2 220px; padding-left: 1.2em; }
+.sitemap li { margin-bottom: 4px; }
+@media (max-width: 600px) {
+  /* 絞り込みは横スクロール1行にして、商品一覧を早く見せる */
+  nav.chips:not(.related) { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
+  nav.chips:not(.related) .chip, nav.chips:not(.related) span.chip { flex: none; }
+  h1 { font-size: 1.35rem; }
+  .pr-note { padding-top: 0; }
+}

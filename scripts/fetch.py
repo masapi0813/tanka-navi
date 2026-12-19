@@ -107,7 +107,14 @@ def select_sub(items: list[dict], sub: dict) -> list[dict]:
             continue
         if "min_total" in sub and it["total"] < sub["min_total"]:
             continue
+        if it.get("review_avg", 0) < sub.get("min_review_avg", 0):
+            continue
+        if it.get("review_count", 0) < sub.get("min_review_count", 0):
+            continue
         out.append(it)
+    if sub.get("sort") == "review_count":
+        # 件数が同じなら単価の安い順（items は単価順なので安定ソートで保たれる）
+        out = sorted(out, key=lambda x: -x.get("review_count", 0))
     return out[:RANK_SIZE]
 
 
@@ -154,7 +161,8 @@ def main() -> int:
         for sub in cat.get("subpages", []):
             items += search(sub["keyword"], provider.sub_combos)
         ranked, stats = build_ranking(cat, items)
-        subs = {sub["slug"]: select_sub(ranked, sub) for sub in cat.get("subpages", [])}
+        subs = {sub["slug"]: select_sub(ranked, sub)
+                for sub in cat.get("subpages", []) + config["site"].get("rankings", [])}
         stats["ranked"] = len(ranked)
         stats["affiliate_links"] = sum(1 for x in ranked if "valuecommerce" in x["url"] or "hb.afl.rakuten" in x["url"])
         stats["subpages"] = {k: len(v) for k, v in subs.items()}
@@ -173,7 +181,7 @@ def main() -> int:
         history.setdefault(cat["slug"], {})[today] = ranked[0]["unit_price"]
         for k, v in subs.items():
             if v:
-                history.setdefault(f"{cat['slug']}/{k}", {})[today] = v[0]["unit_price"]
+                history.setdefault(f"{cat['slug']}/{k}", {})[today] = min(x["unit_price"] for x in v)
 
     total = sum(v.get("ranked", 0) for k, v in day_stats.items() if isinstance(v, dict))
     aff = sum(v.get("affiliate_links", 0) for k, v in day_stats.items() if isinstance(v, dict))
